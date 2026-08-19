@@ -1,0 +1,45 @@
+[patch] memelite fimo.py already compat (or not found) -- skipping
+  found: /home/asm242/palmer_scratch/entexbert2-asb/datasets/jaspar2024_core_vert_pfms.json
+  found: /home/asm242/entexBERT-2/src/entexbert2/analysis/plot_saliency_tracks.py
+  found: /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk.npz
+[track] trunk: peak 0.0192 at +22 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figC_ep300_trunk_saliency.png
+[track] AS: peak 0.1029 at +0 bp
+[track] nonAS: peak 0.0990 at +0 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_sft_adastra_ref.png
+[track] AS: peak 0.0368 at -9 bp
+[track] nonAS: peak 0.0348 at -8 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_sft_adastra_alt.png
+[track] AS: peak 0.1435 at +5 bp
+[track] nonAS: peak 0.1153 at +9 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_sft_entex_ref.png
+[track] AS: peak 0.0535 at +10 bp
+[track] nonAS: peak 0.0561 at -39 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_sft_entex_alt.png
+[track] AS: peak 0.3183 at +0 bp
+[track] nonAS: peak 0.3202 at +2 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_nosft_adastra_ref.png
+[track] AS: peak 0.0944 at +7 bp
+[track] nonAS: peak 0.0862 at +6 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_nosft_adastra_alt.png
+[track] AS: peak 0.3878 at +0 bp
+[track] nonAS: peak 0.2924 at +2 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_nosft_entex_ref.png
+[track] AS: peak 0.0733 at +12 bp
+[track] nonAS: peak 0.0923 at +8 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_nosft_entex_alt.png
+[track] SFT: peak 0.0029 at -123 bp
+[track] no-SFT: peak 0.0030 at +123 bp
+[track] raw: peak 0.0030 at +123 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figD_ep300_attention.png
+[done] Wave-2 ep300 figures in /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2 :
+-rw-r--r-- 1 asm242 gerstein 166055 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figC_ep300_trunk_saliency.png
+-rw-r--r-- 1 asm242 gerstein 135813 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figD_ep300_attention.png
+-rw-r--r-- 1 asm242 gerstein 233961 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_nosft_adastra_alt.png
+-rw-r--r-- 1 asm242 gerstein 170773 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_nosft_adastra_ref.png
+-rw-r--r-- 1 asm242 gerstein 201860 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_nosft_entex_alt.png
+-rw-r--r-- 1 asm242 gerstein 160521 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_nosft_entex_ref.png
+-rw-r--r-- 1 asm242 gerstein 239195 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_sft_adastra_alt.png
+-rw-r--r-- 1 asm242 gerstein 218975 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_sft_adastra_ref.png
+-rw-r--r-- 1 asm242 gerstein 235441 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_sft_entex_alt.png
+-rw-r--r-- 1 asm242 gerstein 195877 Aug 19 13:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ep300_sft_entex_ref.png

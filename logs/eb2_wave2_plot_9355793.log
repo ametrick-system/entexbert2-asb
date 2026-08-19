@@ -1,0 +1,3 @@
+[patch] memelite fimo.py already compat (or not found) -- skipping
+  found: /home/asm242/palmer_scratch/entexbert2-asb/datasets/jaspar2024_core_vert_pfms.json
+FATAL: missing /home/asm242/palmer_scratch/entexbert2-asb/analysis/plot_saliency_tracks.py

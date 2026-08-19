@@ -1,0 +1,37 @@
+=== build ADASTRA ASB windows only (diagnostic) ===
+[adastra] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/asb_windows/ctcf_asb_ism_windows_adastra.csv: 251791 loci {'nonAS': 242720, 'AS': 9071}
+=== CTCF head-ISM diagnostic : seed=20 HNW=30 ===
+
+--- head-ISM DIAG: arm=sft set=adastra label=AS baseline=ref (HNW=30) ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 30 windows x L=257  -> 23160 forward inputs (twin pairs [mut_w1, ref_w2]; 23130 mutants + 30 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_sft_adastra_AS_ref.npz | task=classification | importance range [0.004,5.840] mean per-window peak 1.455
+
+--- head-ISM DIAG: arm=sft set=adastra label=nonAS baseline=ref (HNW=30) ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 30 windows x L=257  -> 23160 forward inputs (twin pairs [mut_w1, ref_w2]; 23130 mutants + 30 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_sft_adastra_nonAS_ref.npz | task=classification | importance range [0.003,2.488] mean per-window peak 0.740
+
+--- head-ISM DIAG: arm=nosft set=adastra label=AS baseline=ref (HNW=30) ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 30 windows x L=257  -> 23160 forward inputs (twin pairs [mut_w1, ref_w2]; 23130 mutants + 30 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_nosft_adastra_AS_ref.npz | task=classification | importance range [0.004,1.484] mean per-window peak 0.837
+
+--- head-ISM DIAG: arm=nosft set=adastra label=nonAS baseline=ref (HNW=30) ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 30 windows x L=257  -> 23160 forward inputs (twin pairs [mut_w1, ref_w2]; 23130 mutants + 30 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_nosft_adastra_nonAS_ref.npz | task=classification | importance range [0.005,1.348] mean per-window peak 0.769
+
+[done] diagnostic head-ISM npz in /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2 :
+-rw-r--r-- 1 asm242 gerstein 279519 Aug 19 16:30 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_nosft_adastra_AS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 279343 Aug 19 16:31 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_nosft_adastra_nonAS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 280757 Aug 19 16:28 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_sft_adastra_AS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 278651 Aug 19 16:29 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_sft_adastra_nonAS_ref.npz

@@ -1,0 +1,9 @@
+
+=== build AS/non-AS ASB windows (ADASTRA + EN-TEx) ===
+[adastra] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/asb_windows/ep300_asb_ism_windows_adastra.csv: 32619 loci {'nonAS': 31203, 'AS': 1416}
+[entex] total_reads>=1.0: 220043/220043 rows kept
+[entex] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/asb_windows/ep300_asb_ism_windows_entex.csv: 151737 loci {'nonAS': 147016, 'AS': 4721}
+=== Wave-2 interpretability : TF=ep300 seed=20 windows=30 ===
+torch 1.13.1+cu117 | cuda True
+
+--- ISM: trunk  ---

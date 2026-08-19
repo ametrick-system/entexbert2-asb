@@ -1,0 +1,16 @@
+
+=== CTCF trunk: predicted vs actual ===
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+n=20188  R2=0.6918  Pearson=0.8351  Spearman=0.7474  (no sigma head)
+[wrote] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/binding_pred_vs_actual_ctcf.png
+
+=== EP300 trunk: predicted vs actual ===
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+n=17375  R2=0.6050  Pearson=0.7794  Spearman=0.7947  (no sigma head)
+[wrote] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/binding_pred_vs_actual_ep300.png
+
+[done] scatters in /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2 :
+-rw-r--r-- 1 asm242 gerstein 404424 Aug 19 15:17 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/binding_pred_vs_actual_ctcf.png
+-rw-r--r-- 1 asm242 gerstein 354156 Aug 19 15:17 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/binding_pred_vs_actual_ep300.png

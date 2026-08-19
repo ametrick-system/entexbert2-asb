@@ -1,0 +1,38 @@
+=== Wave-2 FAST (trunk+attention) : TF=ctcf seed=20 windows=300 ===
+
+--- ISM: trunk_peak [peak] ---
+[ISM] checkpoint task = regression  ->  binding-trunk (single-seq mu) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (single-seq; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_peak.npz | task=regression | importance range [-1.107,1.979] mean per-window peak 0.318
+
+--- ISM: trunk_background [background] ---
+[ISM] checkpoint task = regression  ->  binding-trunk (single-seq mu) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (single-seq; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_background.npz | task=regression | importance range [-1.107,1.979] mean per-window peak 0.318
+
+--- ATTENTION: sft ---
+[ATT] source=/home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_sft/runs/clf_s20_seed20 | 300 windows x L=257 | layer=-1 agg=received
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ATT] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/att_sft.npz | track range [0.0005,0.0267] mean per-window peak 0.0083
+
+--- ATTENTION: nosft ---
+[ATT] source=/home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_nosft/runs/clf_s20_seed20 | 300 windows x L=257 | layer=-1 agg=received
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ATT] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/att_nosft.npz | track range [0.0004,0.0176] mean per-window peak 0.0087
+
+--- ATTENTION: raw ---
+[ATT] source=raw /home/asm242/entexBERT-2/DNABERT-2-117M-attention | 300 windows x L=257 | layer=-1 agg=received
+[ATT] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/att_raw.npz | track range [0.0004,0.0176] mean per-window peak 0.0087
+
+[done] fast subset npz in /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2 :
+-rw-r--r-- 1 asm242 gerstein  147376 Aug 19 16:18 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/att_nosft.npz
+-rw-r--r-- 1 asm242 gerstein  147376 Aug 19 16:19 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/att_raw.npz
+-rw-r--r-- 1 asm242 gerstein  148954 Aug 19 16:18 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/att_sft.npz
+-rw-r--r-- 1 asm242 gerstein 2691543 Aug 19 16:18 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_background.npz
+-rw-r--r-- 1 asm242 gerstein 2691543 Aug 19 16:14 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_peak.npz

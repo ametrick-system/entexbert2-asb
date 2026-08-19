@@ -1,0 +1,174 @@
+
+=== build AS/non-AS ASB windows (ADASTRA + EN-TEx) ===
+[adastra] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/asb_windows/ep300_asb_ism_windows_adastra.csv: 32619 loci {'nonAS': 31203, 'AS': 1416}
+[entex] total_reads>=1.0: 220043/220043 rows kept
+[entex] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/asb_windows/ep300_asb_ism_windows_entex.csv: 151737 loci {'nonAS': 147016, 'AS': 4721}
+=== Wave-2 interpretability : TF=ep300 seed=20 windows=300 ===
+torch 1.13.1+cu117 | cuda True
+
+--- ISM: trunk_peak [peak]  ---
+[ISM] checkpoint task = regression  ->  binding-trunk (single-seq mu) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (single-seq; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk_peak.npz | task=regression | importance range [-0.520,0.970] mean per-window peak 0.147
+
+--- ISM: trunk_background [background]  ---
+[ISM] checkpoint task = regression  ->  binding-trunk (single-seq mu) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (single-seq; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk_background.npz | task=regression | importance range [-0.520,0.970] mean per-window peak 0.147
+
+--- head-ISM: arm=sft set=adastra label=AS baseline=ref ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, ref_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_adastra_AS_ref.npz | task=classification | importance range [0.004,2.030] mean per-window peak 0.269
+
+--- head-ISM: arm=nosft set=adastra label=AS baseline=ref ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, ref_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_adastra_AS_ref.npz | task=classification | importance range [0.004,1.012] mean per-window peak 0.524
+
+--- head-ISM: arm=sft set=adastra label=AS baseline=alt ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, alt_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_adastra_AS_alt.npz | task=classification | importance range [-1.307,1.614] mean per-window peak 0.190
+
+--- head-ISM: arm=nosft set=adastra label=AS baseline=alt ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, alt_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_adastra_AS_alt.npz | task=classification | importance range [-0.643,0.867] mean per-window peak 0.279
+
+--- head-ISM: arm=sft set=adastra label=nonAS baseline=ref ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, ref_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_adastra_nonAS_ref.npz | task=classification | importance range [0.003,1.337] mean per-window peak 0.256
+
+--- head-ISM: arm=nosft set=adastra label=nonAS baseline=ref ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, ref_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_adastra_nonAS_ref.npz | task=classification | importance range [0.005,0.882] mean per-window peak 0.509
+
+--- head-ISM: arm=sft set=adastra label=nonAS baseline=alt ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, alt_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_adastra_nonAS_alt.npz | task=classification | importance range [-0.803,1.333] mean per-window peak 0.180
+
+--- head-ISM: arm=nosft set=adastra label=nonAS baseline=alt ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, alt_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_adastra_nonAS_alt.npz | task=classification | importance range [-0.530,0.669] mean per-window peak 0.266
+
+--- head-ISM: arm=sft set=entex label=AS baseline=ref ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, ref_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_entex_AS_ref.npz | task=classification | importance range [0.003,1.780] mean per-window peak 0.419
+
+--- head-ISM: arm=nosft set=entex label=AS baseline=ref ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, ref_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_entex_AS_ref.npz | task=classification | importance range [0.004,4.208] mean per-window peak 0.630
+
+--- head-ISM: arm=sft set=entex label=AS baseline=alt ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, alt_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_entex_AS_alt.npz | task=classification | importance range [-1.363,1.443] mean per-window peak 0.329
+
+--- head-ISM: arm=nosft set=entex label=AS baseline=alt ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, alt_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_entex_AS_alt.npz | task=classification | importance range [-0.978,4.076] mean per-window peak 0.319
+
+--- head-ISM: arm=sft set=entex label=nonAS baseline=ref ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, ref_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_entex_nonAS_ref.npz | task=classification | importance range [0.003,2.176] mean per-window peak 0.363
+
+--- head-ISM: arm=nosft set=entex label=nonAS baseline=ref ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, ref_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_entex_nonAS_ref.npz | task=classification | importance range [0.005,1.409] mean per-window peak 0.499
+
+--- head-ISM: arm=sft set=entex label=nonAS baseline=alt ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, alt_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_entex_nonAS_alt.npz | task=classification | importance range [-0.589,2.100] mean per-window peak 0.289
+
+--- head-ISM: arm=nosft set=entex label=nonAS baseline=alt ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 300 windows x L=257  -> 231600 forward inputs (twin pairs [mut_w1, alt_w2]; 231300 mutants + 300 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_entex_nonAS_alt.npz | task=classification | importance range [-0.601,1.027] mean per-window peak 0.271
+
+--- ATTENTION: sft ---
+[ATT] source=/home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20 | 300 windows x L=257 | layer=-1 agg=received
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ATT] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/att_sft.npz | track range [0.0005,0.0469] mean per-window peak 0.0090
+
+--- ATTENTION: nosft ---
+[ATT] source=/home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20 | 300 windows x L=257 | layer=-1 agg=received
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ATT] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/att_nosft.npz | track range [0.0005,0.0188] mean per-window peak 0.0085
+
+--- ATTENTION: raw ---
+[ATT] source=raw /home/asm242/entexBERT-2/DNABERT-2-117M-attention | 300 windows x L=257 | layer=-1 agg=received
+[ATT] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/att_raw.npz | track range [0.0005,0.0188] mean per-window peak 0.0085
+
+[done] wave-2 npz under /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2 :
+-rw-r--r-- 1 asm242 gerstein  147830 Aug 19 16:12 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/att_nosft.npz
+-rw-r--r-- 1 asm242 gerstein  147830 Aug 19 16:13 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/att_raw.npz
+-rw-r--r-- 1 asm242 gerstein  149059 Aug 19 16:12 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/att_sft.npz
+-rw-r--r-- 1 asm242 gerstein 2802018 Aug 19 14:42 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_adastra_AS_alt.npz
+-rw-r--r-- 1 asm242 gerstein 2784226 Aug 19 14:27 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_adastra_AS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 2798415 Aug 19 15:12 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_adastra_nonAS_alt.npz
+-rw-r--r-- 1 asm242 gerstein 2780731 Aug 19 14:57 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_adastra_nonAS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 2799041 Aug 19 15:41 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_entex_AS_alt.npz
+-rw-r--r-- 1 asm242 gerstein 2790844 Aug 19 15:27 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_entex_AS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 2800501 Aug 19 16:12 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_entex_nonAS_alt.npz
+-rw-r--r-- 1 asm242 gerstein 2779024 Aug 19 15:57 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_nosft_entex_nonAS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 2858834 Aug 19 14:35 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_adastra_AS_alt.npz
+-rw-r--r-- 1 asm242 gerstein 2810609 Aug 19 14:20 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_adastra_AS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 2856847 Aug 19 15:04 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_adastra_nonAS_alt.npz
+-rw-r--r-- 1 asm242 gerstein 2808889 Aug 19 14:50 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_adastra_nonAS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 2875381 Aug 19 15:34 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_entex_AS_alt.npz
+-rw-r--r-- 1 asm242 gerstein 2825279 Aug 19 15:19 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_entex_AS_ref.npz
+-rw-r--r-- 1 asm242 gerstein 2874741 Aug 19 16:04 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_entex_nonAS_alt.npz
+-rw-r--r-- 1 asm242 gerstein 2821316 Aug 19 15:49 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_sft_entex_nonAS_ref.npz
+-rw-r--r-- 1 asm242 gerstein  276738 Aug 19 13:20 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk.npz
+-rw-r--r-- 1 asm242 gerstein 2746649 Aug 19 14:13 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk_background.npz
+-rw-r--r-- 1 asm242 gerstein 2746649 Aug 19 14:09 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk_peak.npz
+Next (local): plot_ism_aggregate_density.py over ism_*.npz and att_*.npz for the overlays.

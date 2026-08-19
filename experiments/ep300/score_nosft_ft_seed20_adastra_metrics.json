@@ -3,19 +3,19 @@
   "results": [
     {
       "regime": "full",
-      "auroc": 0.563074048804622,
-      "auroc_lo": 0.5410848254974948,
-      "auroc_hi": 0.5836335584772542,
-      "auprc": 0.547742603604177,
+      "auroc": 0.5382490563854575,
+      "auroc_lo": 0.5172461588046876,
+      "auroc_hi": 0.5574318825315581,
+      "auprc": 0.5539358798848776,
       "n_pos": 1416
     },
     {
       "regime": "leak_free",
-      "auroc": 0.5617213122707602,
-      "auroc_lo": 0.5348512891244853,
-      "auroc_hi": 0.5881114131645945,
-      "auprc": 0.5476588136587863,
-      "n_pos": 908
+      "auroc": 0.5172022712706297,
+      "auroc_lo": 0.4873334838380985,
+      "auroc_hi": 0.5491058854304287,
+      "auprc": 0.5196916708365966,
+      "n_pos": 632
     }
   ],
   "checkpoint_dir": "/home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft_ft/runs/clf_s20_seed20",

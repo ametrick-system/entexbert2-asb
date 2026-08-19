@@ -1,0 +1,6 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+/apps/custom/lmod/8.7.48/init/bash: line 250: conda: command not found
+/home/asm242/.conda/envs/eb2/bin/python: No module named entexbert2.ism_saliency

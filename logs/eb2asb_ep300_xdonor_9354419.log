@@ -1,0 +1,455 @@
+=== preflight (ep300 cross-donor) ===
+torch 1.13.1+cu117 | cuda True
+
+--- [ep300:sft seed=20] cross-donor hetSNV rescore ---
+[filter] total_reads>=20: 40808/220043 rows kept
+[load] 40808 hetSNV rows over donors=['ENC-001', 'ENC-002', 'ENC-003', 'ENC-004']
+[leakage] train.meta.csv: +8756 bins, 8756 seen total
+[leakage] dev.meta.csv: +1086 bins, 9842 seen total
+
+===== donor ENC-001: 24345 rows (pos=1120, neg=23225) =====
+[windows] built 24345/24345  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 24345 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 22036/24345 ENC-001 (matched) variants in a seen bin (979 positive).
+  [ENC-001:full] AUROC=0.5744 CI[0.5508,0.5989] AUPRC=0.5873 n_pos=1120 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-001:leak_free] AUROC=0.5657 CI[0.5075,0.6285] AUPRC=0.5584 n_pos=141 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    sigmoid_colon                    AUROC=0.5000 n_pos=20 mag_Sp=nan
+    tibial_nerve                     AUROC=0.5237 n_pos=87 mag_Sp=nan
+
+===== donor ENC-002: 3910 rows (pos=225, neg=3685) =====
+[windows] built 3910/3910  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 3910 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 3610/3910 ENC-002 (cross-donor) variants in a seen bin (212 positive).
+  [ENC-002:full] AUROC=0.5726 CI[0.5195,0.6285] AUPRC=0.5729 n_pos=225 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-002:leak_free] AUROC=0.6154 CI[0.3636,0.8214] AUPRC=0.7168 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-003: 2973 rows (pos=190, neg=2783) =====
+[windows] built 2973/2973  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 2973 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 2725/2973 ENC-003 (cross-donor) variants in a seen bin (177 positive).
+  [ENC-003:full] AUROC=0.5632 CI[0.5039,0.6175] AUPRC=0.5621 n_pos=190 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-003:leak_free] AUROC=0.6391 CI[0.3750,0.8640] AUPRC=0.5684 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-004: 9580 rows (pos=535, neg=9045) =====
+[windows] built 9580/9580  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 9580 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 8692/9580 ENC-004 (cross-donor) variants in a seen bin (489 positive).
+  [ENC-004:full] AUROC=0.5138 CI[0.4801,0.5474] AUPRC=0.5365 n_pos=535 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-004:leak_free] AUROC=0.5255 CI[0.3996,0.6417] AUPRC=0.5600 n_pos=46 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    upper_lobe_of_left_lung          AUROC=0.4678 n_pos=35 mag_Sp=nan
+
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed20_hetsnv_xdonor_perVariant.csv.gz  (40808 scored variants)
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed20_hetsnv_xdonor_summary.csv
+
+=== donor-level (ALL-tissue) summary ===
+  donor  donor_kind    regime    auroc  n_pos  mag_spearman  signed_spearman
+ENC-001     matched      full 0.574378   1120           NaN              NaN
+ENC-001     matched leak_free 0.565716    141           NaN              NaN
+ENC-002 cross-donor      full 0.572622    225           NaN              NaN
+ENC-002 cross-donor leak_free 0.615385     13           NaN              NaN
+ENC-003 cross-donor      full 0.563186    190           NaN              NaN
+ENC-003 cross-donor leak_free 0.639053     13           NaN              NaN
+ENC-004 cross-donor      full 0.513832    535           NaN              NaN
+ENC-004 cross-donor leak_free 0.525520     46           NaN              NaN
+
+--- [ep300:sft seed=21] cross-donor hetSNV rescore ---
+[filter] total_reads>=20: 40808/220043 rows kept
+[load] 40808 hetSNV rows over donors=['ENC-001', 'ENC-002', 'ENC-003', 'ENC-004']
+[leakage] train.meta.csv: +8756 bins, 8756 seen total
+[leakage] dev.meta.csv: +1086 bins, 9842 seen total
+
+===== donor ENC-001: 24345 rows (pos=1120, neg=23225) =====
+[windows] built 24345/24345  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 24345 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed21/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 22036/24345 ENC-001 (matched) variants in a seen bin (979 positive).
+  [ENC-001:full] AUROC=0.5971 CI[0.5743,0.6196] AUPRC=0.6085 n_pos=1120 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-001:leak_free] AUROC=0.5726 CI[0.5113,0.6363] AUPRC=0.5658 n_pos=141 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    sigmoid_colon                    AUROC=0.4450 n_pos=20 mag_Sp=nan
+    tibial_nerve                     AUROC=0.5315 n_pos=87 mag_Sp=nan
+
+===== donor ENC-002: 3910 rows (pos=225, neg=3685) =====
+[windows] built 3910/3910  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 3910 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed21/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 3610/3910 ENC-002 (cross-donor) variants in a seen bin (212 positive).
+  [ENC-002:full] AUROC=0.6054 CI[0.5552,0.6576] AUPRC=0.5997 n_pos=225 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-002:leak_free] AUROC=0.6923 CI[0.4846,0.8788] AUPRC=0.7442 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-003: 2973 rows (pos=190, neg=2783) =====
+[windows] built 2973/2973  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 2973 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed21/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 2725/2973 ENC-003 (cross-donor) variants in a seen bin (177 positive).
+  [ENC-003:full] AUROC=0.6018 CI[0.5428,0.6522] AUPRC=0.6018 n_pos=190 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-003:leak_free] AUROC=0.6450 CI[0.3964,0.8688] AUPRC=0.5808 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-004: 9580 rows (pos=535, neg=9045) =====
+[windows] built 9580/9580  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 9580 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed21/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 8692/9580 ENC-004 (cross-donor) variants in a seen bin (489 positive).
+  [ENC-004:full] AUROC=0.5410 CI[0.5069,0.5742] AUPRC=0.5559 n_pos=535 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-004:leak_free] AUROC=0.4972 CI[0.3682,0.6155] AUPRC=0.5380 n_pos=46 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    upper_lobe_of_left_lung          AUROC=0.4310 n_pos=35 mag_Sp=nan
+
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed21_hetsnv_xdonor_perVariant.csv.gz  (40808 scored variants)
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed21_hetsnv_xdonor_summary.csv
+
+=== donor-level (ALL-tissue) summary ===
+  donor  donor_kind    regime    auroc  n_pos  mag_spearman  signed_spearman
+ENC-001     matched      full 0.597138   1120           NaN              NaN
+ENC-001     matched leak_free 0.572557    141           NaN              NaN
+ENC-002 cross-donor      full 0.605412    225           NaN              NaN
+ENC-002 cross-donor leak_free 0.692308     13           NaN              NaN
+ENC-003 cross-donor      full 0.601801    190           NaN              NaN
+ENC-003 cross-donor leak_free 0.644970     13           NaN              NaN
+ENC-004 cross-donor      full 0.540966    535           NaN              NaN
+ENC-004 cross-donor leak_free 0.497164     46           NaN              NaN
+
+--- [ep300:sft seed=22] cross-donor hetSNV rescore ---
+[filter] total_reads>=20: 40808/220043 rows kept
+[load] 40808 hetSNV rows over donors=['ENC-001', 'ENC-002', 'ENC-003', 'ENC-004']
+[leakage] train.meta.csv: +8756 bins, 8756 seen total
+[leakage] dev.meta.csv: +1086 bins, 9842 seen total
+
+===== donor ENC-001: 24345 rows (pos=1120, neg=23225) =====
+[windows] built 24345/24345  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 24345 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed22/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 22036/24345 ENC-001 (matched) variants in a seen bin (979 positive).
+  [ENC-001:full] AUROC=0.5965 CI[0.5737,0.6208] AUPRC=0.6012 n_pos=1120 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-001:leak_free] AUROC=0.5803 CI[0.5160,0.6429] AUPRC=0.5722 n_pos=141 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    sigmoid_colon                    AUROC=0.5400 n_pos=20 mag_Sp=nan
+    tibial_nerve                     AUROC=0.5468 n_pos=87 mag_Sp=nan
+
+===== donor ENC-002: 3910 rows (pos=225, neg=3685) =====
+[windows] built 3910/3910  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 3910 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed22/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 3610/3910 ENC-002 (cross-donor) variants in a seen bin (212 positive).
+  [ENC-002:full] AUROC=0.6058 CI[0.5524,0.6591] AUPRC=0.5933 n_pos=225 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-002:leak_free] AUROC=0.6213 CI[0.3845,0.8284] AUPRC=0.7280 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-003: 2973 rows (pos=190, neg=2783) =====
+[windows] built 2973/2973  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 2973 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed22/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 2725/2973 ENC-003 (cross-donor) variants in a seen bin (177 positive).
+  [ENC-003:full] AUROC=0.6035 CI[0.5459,0.6563] AUPRC=0.5943 n_pos=190 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-003:leak_free] AUROC=0.7456 CI[0.5228,0.9439] AUPRC=0.6494 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-004: 9580 rows (pos=535, neg=9045) =====
+[windows] built 9580/9580  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 9580 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed22/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 8692/9580 ENC-004 (cross-donor) variants in a seen bin (489 positive).
+  [ENC-004:full] AUROC=0.5275 CI[0.4930,0.5600] AUPRC=0.5439 n_pos=535 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-004:leak_free] AUROC=0.5161 CI[0.3891,0.6293] AUPRC=0.5333 n_pos=46 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    upper_lobe_of_left_lung          AUROC=0.4082 n_pos=35 mag_Sp=nan
+
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed22_hetsnv_xdonor_perVariant.csv.gz  (40808 scored variants)
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed22_hetsnv_xdonor_summary.csv
+
+=== donor-level (ALL-tissue) summary ===
+  donor  donor_kind    regime    auroc  n_pos  mag_spearman  signed_spearman
+ENC-001     matched      full 0.596520   1120           NaN              NaN
+ENC-001     matched leak_free 0.580253    141           NaN              NaN
+ENC-002 cross-donor      full 0.605788    225           NaN              NaN
+ENC-002 cross-donor leak_free 0.621302     13           NaN              NaN
+ENC-003 cross-donor      full 0.603463    190           NaN              NaN
+ENC-003 cross-donor leak_free 0.745562     13           NaN              NaN
+ENC-004 cross-donor      full 0.527526    535           NaN              NaN
+ENC-004 cross-donor leak_free 0.516068     46           NaN              NaN
+
+--- [ep300:nosft seed=20] cross-donor hetSNV rescore ---
+[filter] total_reads>=20: 40808/220043 rows kept
+[load] 40808 hetSNV rows over donors=['ENC-001', 'ENC-002', 'ENC-003', 'ENC-004']
+[leakage] train.meta.csv: +8756 bins, 8756 seen total
+[leakage] dev.meta.csv: +1086 bins, 9842 seen total
+
+===== donor ENC-001: 24345 rows (pos=1120, neg=23225) =====
+[windows] built 24345/24345  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 24345 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 22036/24345 ENC-001 (matched) variants in a seen bin (979 positive).
+  [ENC-001:full] AUROC=0.6208 CI[0.5979,0.6455] AUPRC=0.6570 n_pos=1120 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-001:leak_free] AUROC=0.5574 CI[0.4890,0.6249] AUPRC=0.5298 n_pos=141 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    sigmoid_colon                    AUROC=0.3825 n_pos=20 mag_Sp=nan
+    tibial_nerve                     AUROC=0.5619 n_pos=87 mag_Sp=nan
+
+===== donor ENC-002: 3910 rows (pos=225, neg=3685) =====
+[windows] built 3910/3910  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 3910 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 3610/3910 ENC-002 (cross-donor) variants in a seen bin (212 positive).
+  [ENC-002:full] AUROC=0.6488 CI[0.5973,0.7000] AUPRC=0.6724 n_pos=225 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-002:leak_free] AUROC=0.4320 CI[0.1893,0.6667] AUPRC=0.5440 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-003: 2973 rows (pos=190, neg=2783) =====
+[windows] built 2973/2973  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 2973 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 2725/2973 ENC-003 (cross-donor) variants in a seen bin (177 positive).
+  [ENC-003:full] AUROC=0.7090 CI[0.6553,0.7559] AUPRC=0.7134 n_pos=190 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-003:leak_free] AUROC=0.5385 CI[0.3095,0.7819] AUPRC=0.5932 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-004: 9580 rows (pos=535, neg=9045) =====
+[windows] built 9580/9580  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 9580 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 8692/9580 ENC-004 (cross-donor) variants in a seen bin (489 positive).
+  [ENC-004:full] AUROC=0.5926 CI[0.5599,0.6259] AUPRC=0.6249 n_pos=535 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-004:leak_free] AUROC=0.6059 CI[0.4836,0.7178] AUPRC=0.5927 n_pos=46 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    upper_lobe_of_left_lung          AUROC=0.6196 n_pos=35 mag_Sp=nan
+
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed20_hetsnv_xdonor_perVariant.csv.gz  (40808 scored variants)
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed20_hetsnv_xdonor_summary.csv
+
+=== donor-level (ALL-tissue) summary ===
+  donor  donor_kind    regime    auroc  n_pos  mag_spearman  signed_spearman
+ENC-001     matched      full 0.620817   1120           NaN              NaN
+ENC-001     matched leak_free 0.557366    141           NaN              NaN
+ENC-002 cross-donor      full 0.648751    225           NaN              NaN
+ENC-002 cross-donor leak_free 0.431953     13           NaN              NaN
+ENC-003 cross-donor      full 0.709003    190           NaN              NaN
+ENC-003 cross-donor leak_free 0.538462     13           NaN              NaN
+ENC-004 cross-donor      full 0.592621    535           NaN              NaN
+ENC-004 cross-donor leak_free 0.605860     46           NaN              NaN
+
+--- [ep300:nosft seed=21] cross-donor hetSNV rescore ---
+[filter] total_reads>=20: 40808/220043 rows kept
+[load] 40808 hetSNV rows over donors=['ENC-001', 'ENC-002', 'ENC-003', 'ENC-004']
+[leakage] train.meta.csv: +8756 bins, 8756 seen total
+[leakage] dev.meta.csv: +1086 bins, 9842 seen total
+
+===== donor ENC-001: 24345 rows (pos=1120, neg=23225) =====
+[windows] built 24345/24345  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 24345 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed21/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 22036/24345 ENC-001 (matched) variants in a seen bin (979 positive).
+  [ENC-001:full] AUROC=0.5630 CI[0.5389,0.5888] AUPRC=0.5846 n_pos=1120 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-001:leak_free] AUROC=0.5229 CI[0.4563,0.5912] AUPRC=0.5289 n_pos=141 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    sigmoid_colon                    AUROC=0.3900 n_pos=20 mag_Sp=nan
+    tibial_nerve                     AUROC=0.5298 n_pos=87 mag_Sp=nan
+
+===== donor ENC-002: 3910 rows (pos=225, neg=3685) =====
+[windows] built 3910/3910  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 3910 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed21/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 3610/3910 ENC-002 (cross-donor) variants in a seen bin (212 positive).
+  [ENC-002:full] AUROC=0.5683 CI[0.5169,0.6212] AUPRC=0.5928 n_pos=225 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-002:leak_free] AUROC=0.4852 CI[0.2559,0.7263] AUPRC=0.5315 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-003: 2973 rows (pos=190, neg=2783) =====
+[windows] built 2973/2973  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 2973 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed21/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 2725/2973 ENC-003 (cross-donor) variants in a seen bin (177 positive).
+  [ENC-003:full] AUROC=0.6896 CI[0.6345,0.7424] AUPRC=0.6785 n_pos=190 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-003:leak_free] AUROC=0.6272 CI[0.4000,0.8453] AUPRC=0.6201 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-004: 9580 rows (pos=535, neg=9045) =====
+[windows] built 9580/9580  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 9580 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed21/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 8692/9580 ENC-004 (cross-donor) variants in a seen bin (489 positive).
+  [ENC-004:full] AUROC=0.5414 CI[0.5091,0.5746] AUPRC=0.5560 n_pos=535 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-004:leak_free] AUROC=0.5893 CI[0.4608,0.7097] AUPRC=0.5685 n_pos=46 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    upper_lobe_of_left_lung          AUROC=0.6400 n_pos=35 mag_Sp=nan
+
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed21_hetsnv_xdonor_perVariant.csv.gz  (40808 scored variants)
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed21_hetsnv_xdonor_summary.csv
+
+=== donor-level (ALL-tissue) summary ===
+  donor  donor_kind    regime    auroc  n_pos  mag_spearman  signed_spearman
+ENC-001     matched      full 0.563004   1120           NaN              NaN
+ENC-001     matched leak_free 0.522936    141           NaN              NaN
+ENC-002 cross-donor      full 0.568296    225           NaN              NaN
+ENC-002 cross-donor leak_free 0.485207     13           NaN              NaN
+ENC-003 cross-donor      full 0.689612    190           NaN              NaN
+ENC-003 cross-donor leak_free 0.627219     13           NaN              NaN
+ENC-004 cross-donor      full 0.541403    535           NaN              NaN
+ENC-004 cross-donor leak_free 0.589319     46           NaN              NaN
+
+--- [ep300:nosft seed=22] cross-donor hetSNV rescore ---
+[filter] total_reads>=20: 40808/220043 rows kept
+[load] 40808 hetSNV rows over donors=['ENC-001', 'ENC-002', 'ENC-003', 'ENC-004']
+[leakage] train.meta.csv: +8756 bins, 8756 seen total
+[leakage] dev.meta.csv: +1086 bins, 9842 seen total
+
+===== donor ENC-001: 24345 rows (pos=1120, neg=23225) =====
+[windows] built 24345/24345  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 24345 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed22/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 22036/24345 ENC-001 (matched) variants in a seen bin (979 positive).
+  [ENC-001:full] AUROC=0.5989 CI[0.5762,0.6231] AUPRC=0.6296 n_pos=1120 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-001:leak_free] AUROC=0.5344 CI[0.4707,0.6033] AUPRC=0.5673 n_pos=141 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    sigmoid_colon                    AUROC=0.4925 n_pos=20 mag_Sp=nan
+    tibial_nerve                     AUROC=0.5001 n_pos=87 mag_Sp=nan
+
+===== donor ENC-002: 3910 rows (pos=225, neg=3685) =====
+[windows] built 3910/3910  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 3910 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed22/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 3610/3910 ENC-002 (cross-donor) variants in a seen bin (212 positive).
+  [ENC-002:full] AUROC=0.6255 CI[0.5756,0.6756] AUPRC=0.6533 n_pos=225 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-002:leak_free] AUROC=0.4320 CI[0.2030,0.6608] AUPRC=0.4833 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-003: 2973 rows (pos=190, neg=2783) =====
+[windows] built 2973/2973  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 2973 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed22/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 2725/2973 ENC-003 (cross-donor) variants in a seen bin (177 positive).
+  [ENC-003:full] AUROC=0.6757 CI[0.6225,0.7277] AUPRC=0.6573 n_pos=190 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-003:leak_free] AUROC=0.5325 CI[0.3095,0.7679] AUPRC=0.5785 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-004: 9580 rows (pos=535, neg=9045) =====
+[windows] built 9580/9580  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 9580 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed22/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 8692/9580 ENC-004 (cross-donor) variants in a seen bin (489 positive).
+  [ENC-004:full] AUROC=0.5832 CI[0.5508,0.6169] AUPRC=0.5907 n_pos=535 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-004:leak_free] AUROC=0.5751 CI[0.4538,0.6928] AUPRC=0.5256 n_pos=46 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    upper_lobe_of_left_lung          AUROC=0.6735 n_pos=35 mag_Sp=nan
+
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed22_hetsnv_xdonor_perVariant.csv.gz  (40808 scored variants)
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed22_hetsnv_xdonor_summary.csv
+
+=== donor-level (ALL-tissue) summary ===
+  donor  donor_kind    regime    auroc  n_pos  mag_spearman  signed_spearman
+ENC-001     matched      full 0.598884   1120           NaN              NaN
+ENC-001     matched leak_free 0.534380    141           NaN              NaN
+ENC-002 cross-donor      full 0.625541    225           NaN              NaN
+ENC-002 cross-donor leak_free 0.431953     13           NaN              NaN
+ENC-003 cross-donor      full 0.675651    190           NaN              NaN
+ENC-003 cross-donor leak_free 0.532544     13           NaN              NaN
+ENC-004 cross-donor      full 0.583171    535           NaN              NaN
+ENC-004 cross-donor leak_free 0.575142     46           NaN              NaN
+
+--- [ep300:nosft_ft seed=20] cross-donor hetSNV rescore ---
+[filter] total_reads>=20: 40808/220043 rows kept
+[load] 40808 hetSNV rows over donors=['ENC-001', 'ENC-002', 'ENC-003', 'ENC-004']
+[leakage] train.meta.csv: +8756 bins, 8756 seen total
+[leakage] dev.meta.csv: +1086 bins, 9842 seen total
+
+===== donor ENC-001: 24345 rows (pos=1120, neg=23225) =====
+[windows] built 24345/24345  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 24345 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft_ft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 22036/24345 ENC-001 (matched) variants in a seen bin (979 positive).
+  [ENC-001:full] AUROC=0.6668 CI[0.6451,0.6899] AUPRC=0.7078 n_pos=1120 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-001:leak_free] AUROC=0.5871 CI[0.5270,0.6590] AUPRC=0.5772 n_pos=141 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    sigmoid_colon                    AUROC=0.5125 n_pos=20 mag_Sp=nan
+    tibial_nerve                     AUROC=0.5565 n_pos=87 mag_Sp=nan
+
+===== donor ENC-002: 3910 rows (pos=225, neg=3685) =====
+[windows] built 3910/3910  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 3910 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft_ft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 3610/3910 ENC-002 (cross-donor) variants in a seen bin (212 positive).
+  [ENC-002:full] AUROC=0.7490 CI[0.7018,0.7952] AUPRC=0.7556 n_pos=225 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-002:leak_free] AUROC=0.5148 CI[0.2721,0.7560] AUPRC=0.6258 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-003: 2973 rows (pos=190, neg=2783) =====
+[windows] built 2973/2973  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 2973 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft_ft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 2725/2973 ENC-003 (cross-donor) variants in a seen bin (177 positive).
+  [ENC-003:full] AUROC=0.7742 CI[0.7211,0.8192] AUPRC=0.7353 n_pos=190 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-003:leak_free] AUROC=0.7219 CI[0.5090,0.9187] AUPRC=0.6895 n_pos=13 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+
+===== donor ENC-004: 9580 rows (pos=535, neg=9045) =====
+[windows] built 9580/9580  (dropped: 0 out-of-bounds, 0 bad-chrom; hg38-base!=ref on 0 kept rows)
+[score] running twin inference on 9580 variants (dump_embeddings=False)...
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft_ft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[leakage] 8692/9580 ENC-004 (cross-donor) variants in a seen bin (489 positive).
+  [ENC-004:full] AUROC=0.6265 CI[0.5938,0.6612] AUPRC=0.6715 n_pos=535 | mag_Spearman=nan signed_Spearman=nan
+  [ENC-004:leak_free] AUROC=0.6054 CI[0.4818,0.7259] AUPRC=0.6589 n_pos=46 | mag_Spearman=nan signed_Spearman=nan
+  --- per-tissue [leak_free] (>= 20 pos & neg) ---
+    upper_lobe_of_left_lung          AUROC=0.5714 n_pos=35 mag_Sp=nan
+
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_ft_seed20_hetsnv_xdonor_perVariant.csv.gz  (40808 scored variants)
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_ft_seed20_hetsnv_xdonor_summary.csv
+
+=== donor-level (ALL-tissue) summary ===
+  donor  donor_kind    regime    auroc  n_pos  mag_spearman  signed_spearman
+ENC-001     matched      full 0.666845   1120           NaN              NaN
+ENC-001     matched leak_free 0.587093    141           NaN              NaN
+ENC-002 cross-donor      full 0.748978    225           NaN              NaN
+ENC-002 cross-donor leak_free 0.514793     13           NaN              NaN
+ENC-003 cross-donor      full 0.774238    190           NaN              NaN
+ENC-003 cross-donor leak_free 0.721893     13           NaN              NaN
+ENC-004 cross-donor      full 0.626456    535           NaN              NaN
+ENC-004 cross-donor leak_free 0.605388     46           NaN              NaN
+
+[done] cross-donor summaries:
+-rw-r--r-- 1 asm242 gerstein 1345 Aug 19 12:49 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_ft_seed20_hetsnv_xdonor_summary.csv
+-rw-r--r-- 1 asm242 gerstein 1373 Aug 19 12:42 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed20_hetsnv_xdonor_summary.csv
+-rw-r--r-- 1 asm242 gerstein 1338 Aug 19 12:44 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed21_hetsnv_xdonor_summary.csv
+-rw-r--r-- 1 asm242 gerstein 1357 Aug 19 12:47 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_nosft_seed22_hetsnv_xdonor_summary.csv
+-rw-r--r-- 1 asm242 gerstein 1343 Aug 19 12:34 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed20_hetsnv_xdonor_summary.csv
+-rw-r--r-- 1 asm242 gerstein 1355 Aug 19 12:37 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed21_hetsnv_xdonor_summary.csv
+-rw-r--r-- 1 asm242 gerstein 1345 Aug 19 12:39 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/score_sft_seed22_hetsnv_xdonor_summary.csv
+Each *_hetsnv_xdonor_summary.csv now has donor_kind in {matched, cross-donor}.
+Compare matched (ENC-001) vs mean cross-donor (ENC-002/003/004) per arm:
+  if full-FT's edge shrinks/vanishes cross-donor -> it was donor overfitting.

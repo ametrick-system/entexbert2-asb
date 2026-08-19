@@ -1,0 +1,51 @@
+[patch] memelite fimo.py already compat (or not found) -- skipping
+  found: /home/asm242/reference_genome/hg38.fa
+  found: /home/asm242/palmer_scratch/entex_data/hetSNVs.tsv
+  found: /home/asm242/palmer_scratch/entexbert2-asb/datasets/jaspar2024_core_vert_pfms.json
+  found: /home/asm242/entexBERT-2/src/entexbert2/analysis/plot_motif_enrichment.py
+  found: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ADASTRA/ctcf_adastra_evalset.csv
+  found: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ADASTRA/ep300_adastra_evalset.csv.gz
+  found: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ctcf_stage1/train.csv
+  found: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage1/train.csv
+[/home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E2_ctcf_adastra.png] AS=9071 non-AS=9071 L=151 motifs=['CTCF', 'SP1', 'KLF4', 'EGR1']
+   CTCF   center AS=0.1068 non-AS=0.0216
+   SP1    center AS=0.0133 non-AS=0.0079
+   KLF4   center AS=0.0122 non-AS=0.0061
+   EGR1   center AS=0.0082 non-AS=0.0059
+[/home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E2_ep300_adastra.png] AS=1416 non-AS=1416 L=151 motifs=['JUN', 'FOS', 'CEBPB', 'HNF4A']
+   JUN    center AS=0.0045 non-AS=0.0018
+   FOS    center AS=0.0062 non-AS=0.0042
+   CEBPB  center AS=0.0053 non-AS=0.0028
+   HNF4A  center AS=0.0035 non-AS=0.0046
+[E2 CTCF EN-TEx] total_reads>=20: 790085/2391015 rows kept
+[/home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E2_ctcf_entex.png] AS=11660 non-AS=11660 L=151 motifs=['CTCF', 'SP1', 'KLF4', 'EGR1']
+   CTCF   center AS=0.0895 non-AS=0.0286
+   SP1    center AS=0.0151 non-AS=0.0103
+   KLF4   center AS=0.0193 non-AS=0.0078
+   EGR1   center AS=0.0128 non-AS=0.0078
+[E2 EP300 EN-TEx] total_reads>=20: 40808/220043 rows kept
+[/home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E2_ep300_entex.png] AS=1684 non-AS=1684 L=151 motifs=['JUN', 'FOS', 'CEBPB', 'HNF4A']
+   JUN    center AS=0.0076 non-AS=0.0036
+   FOS    center AS=0.0085 non-AS=0.0032
+   CEBPB  center AS=0.0133 non-AS=0.0017
+   HNF4A  center AS=0.0038 non-AS=0.0012
+[E1 CTCF] split=feature_type peak=99642 bg=95516 L=257
+[/home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E1_ctcf_binding.png] peak=95516 background=95516 L=257 motifs=['CTCF', 'SP1', 'KLF4', 'EGR1']
+   CTCF   center peak=0.1898 background=0.0064
+   SP1    center peak=0.0095 background=0.0024
+   KLF4   center peak=0.0071 background=0.0030
+   EGR1   center peak=0.0058 background=0.0013
+[E1 EP300] split=feature_type peak=88221 bg=84401 L=257
+[/home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E1_ep300_binding.png] peak=84401 background=84401 L=257 motifs=['JUN', 'FOS', 'CEBPB', 'HNF4A']
+   JUN    center peak=0.0060 background=0.0024
+   FOS    center peak=0.0045 background=0.0011
+   CEBPB  center peak=0.0057 background=0.0010
+   HNF4A  center peak=0.0033 background=0.0026
+[done] figures -> /home/asm242/palmer_scratch/entexbert2-asb/figures
+[done] Motif enrichment figures in /home/asm242/palmer_scratch/entexbert2-asb/figures :
+-rw-r--r-- 1 asm242 gerstein 153349 Aug 19 11:25 /home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E1_ctcf_binding.png
+-rw-r--r-- 1 asm242 gerstein 164321 Aug 19 11:26 /home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E1_ep300_binding.png
+-rw-r--r-- 1 asm242 gerstein 161662 Aug 19 11:23 /home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E2_ctcf_adastra.png
+-rw-r--r-- 1 asm242 gerstein 152879 Aug 19 11:25 /home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E2_ctcf_entex.png
+-rw-r--r-- 1 asm242 gerstein 201935 Aug 19 11:23 /home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E2_ep300_adastra.png
+-rw-r--r-- 1 asm242 gerstein 196173 Aug 19 11:25 /home/asm242/palmer_scratch/entexbert2-asb/figures/fig_E2_ep300_entex.png
