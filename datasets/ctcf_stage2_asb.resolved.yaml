@@ -1,0 +1,61 @@
+# ctcf_stage2_asb.yaml
+# Stage-2 ASB classification (base distance-logistic head). hetSNV hap_pair contrast:
+#   window1 = hap1 allele, window2 = hap2 allele; binary AS label (imbalance_significance 0/1).
+# Recipe matches the VERIFIED 0.7208 CTCF run: depth_col n (privileged n_eff precision weight),
+# balance strategy NONE (the class-balanced SAMPLER at train time handles balance -- do NOT also
+# subsample here), and a 100kb genomic-bin split with whole-chromosome holdout layered under it.
+# NOTE: fold_assignment below is a PLACEHOLDER ({} = pure-bin). prep_build_inputs.sbatch runs
+# select_heldout_chroms.py on the counts table and injects the real held-out fold into a resolved
+# copy before building -- do not build from this file directly if you want the held-out split.
+# Row source = betabinom_counts table built in prep.
+experiment: ctcf_stage2_asb
+
+ref_fasta: /home/asm242/reference_genome/hg38.fa
+row_source:
+  type: betabinom_counts
+  path: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ctcf_betabinom_counts.csv
+  assay: CTCF
+  min_total_reads: 20
+
+primary_label:
+  type: as_class
+  column: imbalance_significance   # binary AS label (0/1), read as-is from the counts table
+  name: as_class
+
+sequence:
+  input_mode: hap_pair             # twin: (hap1, hap2)
+
+window:
+  left_bp: 128
+  right_bp: 128                     # 257bp context, matches the Stage-1 trunk
+  offset_mode: fixed
+  jitter_max_bp: 0
+
+head:
+  task: classification             # base distance-logistic head: s=||z1-z2||, p=sigma(a*s+b)
+  head_num_layers: 2
+  head_hidden_size: 128
+  proj_dim: 128
+
+depth_col: n                       # privileged precision weight: n -> depth -> w = n_eff (neff_s at train)
+
+split:
+  group: locus
+  mode: train_dev_test
+  ratio: [0.8, 0.1, 0.1]
+  seed: 42
+
+partition:
+  enabled: true
+  bin_size: 100000
+  salt: entexbert2_asb_ctcf_v1
+  fold_id: 0
+  fold_assignment: {chr3: 0, chr10: 0}   # resolved held-out chroms
+  exclude_boundary: true
+  boundary_bp: 128
+
+balance:
+  strategy: none                   # class balance handled by --balanced_sampler at train time
+
+datasets:
+  - {donor: ENC-002, assay: CTCF}

@@ -1,0 +1,5 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+[ctcf S2] FATAL: no 'depth' column -> depth_col: n missing from config; n_eff precision weighting would be OFF. cols=['sequence1', 'sequence2', 'label']

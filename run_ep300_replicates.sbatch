@@ -38,8 +38,8 @@ DATA=$ASB/datasets
 EXP=$ASB/experiments/ep300
 mkdir -p "$EXP"
 ASSAY=EP300
-ADASTRA=$DATA/ep300_adastra_evalset.csv.gz
-REFCSV=$DATA/ep300_benchmark_reference_auroc.csv
+ADASTRA=$DATA/ADASTRA/ep300_adastra_evalset.csv.gz
+REFCSV=$DATA/ADASTRA/ep300_benchmark_reference_auroc.csv
 S1_DATA=$DATA/ep300_stage1
 S2_DATA=$DATA/ep300_stage2
 SEEDS="20 21 22"

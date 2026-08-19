@@ -1,0 +1,105 @@
+{
+  "best_metric": 0.5580346736596736,
+  "best_model_checkpoint": "/home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed22/checkpoint-250",
+  "epoch": 2.0161290322580645,
+  "global_step": 250,
+  "is_hyper_param_search": false,
+  "is_local_process_zero": true,
+  "is_world_process_zero": true,
+  "log_history": [
+    {
+      "epoch": 0.16,
+      "learning_rate": 0.0004,
+      "loss": 0.7048,
+      "step": 20
+    },
+    {
+      "epoch": 0.32,
+      "learning_rate": 0.0008,
+      "loss": 0.6976,
+      "step": 40
+    },
+    {
+      "epoch": 0.48,
+      "learning_rate": 0.0009689440993788821,
+      "loss": 0.7012,
+      "step": 60
+    },
+    {
+      "epoch": 0.65,
+      "learning_rate": 0.000906832298136646,
+      "loss": 0.6935,
+      "step": 80
+    },
+    {
+      "epoch": 0.81,
+      "learning_rate": 0.00084472049689441,
+      "loss": 0.6957,
+      "step": 100
+    },
+    {
+      "epoch": 0.97,
+      "learning_rate": 0.000782608695652174,
+      "loss": 0.682,
+      "step": 120
+    },
+    {
+      "epoch": 1.13,
+      "learning_rate": 0.000720496894409938,
+      "loss": 0.6855,
+      "step": 140
+    },
+    {
+      "epoch": 1.29,
+      "learning_rate": 0.0006583850931677019,
+      "loss": 0.685,
+      "step": 160
+    },
+    {
+      "epoch": 1.45,
+      "learning_rate": 0.0005962732919254658,
+      "loss": 0.6855,
+      "step": 180
+    },
+    {
+      "epoch": 1.61,
+      "learning_rate": 0.0005341614906832298,
+      "loss": 0.6849,
+      "step": 200
+    },
+    {
+      "epoch": 1.77,
+      "learning_rate": 0.0004720496894409938,
+      "loss": 0.6904,
+      "step": 220
+    },
+    {
+      "epoch": 1.94,
+      "learning_rate": 0.0004099378881987578,
+      "loss": 0.6812,
+      "step": 240
+    },
+    {
+      "epoch": 2.02,
+      "eval_auprc": 0.08076766598752269,
+      "eval_auroc": 0.5580346736596736,
+      "eval_bce": 0.6876391258338622,
+      "eval_f1": 0.09720372836218376,
+      "eval_loss": 0.6876391768455505,
+      "eval_mcc": 0.03309623997101511,
+      "eval_n_pos": 198.0,
+      "eval_pos_rate": 0.045433685176686556,
+      "eval_precision": 0.05598159509202454,
+      "eval_recall": 0.3686868686868687,
+      "eval_runtime": 4.1277,
+      "eval_samples_per_second": 1055.8,
+      "eval_steps_per_second": 16.716,
+      "step": 250
+    }
+  ],
+  "max_steps": 372,
+  "num_train_epochs": 3,
+  "total_flos": 0.0,
+  "trial_name": null,
+  "trial_params": null
+}

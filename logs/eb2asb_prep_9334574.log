@@ -1,0 +1,220 @@
+=== preflight ===
+torch 1.13.1+cu117 | cuda True
+  repo OK: row sources ['betabinom_counts', 'multi_tissue_peak']
+  found: /home/asm242/entexBERT-2/DNABERT-2-117M-attention
+  found: /home/asm242/reference_genome/hg38.fa
+  found: /home/asm242/palmer_scratch/entex_data/hetSNVs.tsv
+  found: /home/asm242/palmer_scratch/entexbert2-asb/configs/ctcf_stage1_binding.yaml
+  found: /home/asm242/palmer_scratch/entexbert2-asb/configs/ep300_stage1_binding.yaml
+  found: /home/asm242/palmer_scratch/entexbert2-asb/configs/ctcf_stage2_asb.yaml
+  found: /home/asm242/palmer_scratch/entexbert2-asb/configs/ep300_stage2_asb.yaml
+
+############ BUILD ctcf ############
+[ctcf S1] reuse /home/asm242/palmer_scratch/entexbert2-asb/datasets/ctcf_stage1
+[ctcf S1] OK train cols: sequence + label present (2 cols)
+[in]  22310439 rows (assay=CTCF)
+[agg] 712805 donor-loci -> 233906 kept (n>=20; dropped 478899)
+[pos] imbalance_significant loci: 23346 (10.0%)
+[k/n] median n=55, median k/n=0.500
+[wrote] /home/asm242/palmer_scratch/entexbert2-asb/datasets/ctcf_betabinom_counts.csv
+  note: classification forces num_labels=1 (config had 2).
+Experiment: ctcf_stage2_asb
+  source:     betabinom_counts (has_variants=True)
+  primary:    as_class [classification]
+  input_mode: hap_pair
+  window:     L128/R128 offset=fixed jitter=0
+  split:      train_dev_test group=locus exclude=0 loci
+  partition:  hybrid bin_size=100000 fold_id=0 test_chroms=[] (overrides group-shuffle)
+  output_dir: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ctcf_stage2
+Loading reference FASTA...
+partition_spec enabled (bin_size=100000, fold_id=0): row-level split counts {'train': 188753, 'dev': 22489, 'test': 22006, '__exclude__': 658}
+  boundary exclusion: dropped 658 loci whose window straddled a 100000bp bin edge (boundary_bp=128)
+
+Duplicate AS/window summary
+Rows: 233248
+Unique groups: 173605
+Duplicate groups: 46042
+Rows in duplicate groups: 105685
+Conflicting-label groups: 6503
+Rows in conflicting-label groups: 16012
+
+Example conflicting groups:
+                  n_rows  n_unique_labels  mean_label  min_label  max_label
+_group_key                                                                 
+002a74a1e374eb43       2                2    0.500000        0.0        1.0
+00353f0a0aafac34       4                2    0.750000        0.0        1.0
+003d5a2fcefd016c       2                2    0.500000        0.0        1.0
+005717e0596c616c       3                2    0.333333        0.0        1.0
+005ce4269dda50dd       3                2    0.333333        0.0        1.0
+006f17328266552c       3                2    0.333333        0.0        1.0
+007553914f29e105       3                2    0.333333        0.0        1.0
+007882a61ac6f90d       2                2    0.500000        0.0        1.0
+008fedc5cf3b1ace       2                2    0.500000        0.0        1.0
+0090bf9432f7de50       3                2    0.333333        0.0        1.0
+Precomputed split via column '_assigned_split': {'train.csv': 188741, 'dev.csv': 22487, 'test.csv': 22004}
+cross-split dedup: dropped 19 rows from dev (sequence already present in an earlier split).
+cross-split dedup: dropped 5 rows from test (sequence already present in an earlier split).
+cross-split dedup: removed 24 cross-split duplicate-sequence rows total.
+train-only balance (global_binary): train 188741 -> 37662 rows (pos 18831 -> 18831); dev/test left at natural prevalence.
+Saved 82129 total examples to /home/asm242/palmer_scratch/entexbert2-asb/datasets/ctcf_stage2
+{'train.csv': 37662, 'dev.csv': 22468, 'test.csv': 21999}
+
+Sequence label summary:
+count    82129.000000
+mean         0.283712
+std          0.450802
+min          0.000000
+25%          0.000000
+50%          0.000000
+75%          1.000000
+max          1.000000
+Name: label, dtype: float64
+
+Sequence label counts:
+label
+0.0    58828
+1.0    23301
+Name: count, dtype: int64
+
+Done. Final rows: 233248
+
+Finetune settings (map to finetune_entexbert2.py):
+  --task classification
+  --head_num_layers 2  (1 = linear, >1 = MLP)
+  --head_hidden_size 128
+  --proj_dim 128   (shared projection dim d for the contrast distance)
+  --balanced_sampler True   (class-balanced batches: AS is rare, ~5-6% positive)
+  trainer data path: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ctcf_stage2
+  primary label column: as_class
+[ctcf S2] OK train has hap_pair sequence1/sequence2 + label (3 cols)
+[ctcf] BUILD DONE
+
+############ BUILD ep300 ############
+Experiment: ep300_binding_regression_multitissue_enc001
+  source:     multi_tissue_peak (has_variants=False)
+  primary:    ep300_binding [regression]
+  input_mode: ref_single
+  window:     L128/R128 offset=fixed jitter=0
+  split:      train_dev_test group=locus exclude=0 loci
+  partition:  hybrid bin_size=100000 fold_id=0 test_chroms=[] (overrides group-shuffle)
+  output_dir: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage1
+Loading reference FASTA...
+partition_spec enabled (bin_size=100000, fold_id=0): row-level split counts {'train': 140957, 'test': 17733, 'dev': 17715, '__exclude__': 445}
+  boundary exclusion: dropped 445 loci whose window straddled a 100000bp bin edge (boundary_bp=128)
+
+Duplicate AS/window summary
+Rows: 176405
+Unique groups: 176405
+Duplicate groups: 0
+Rows in duplicate groups: 0
+Conflicting-label groups: 0
+Rows in conflicting-label groups: 0
+Precomputed split via column '_assigned_split': {'train.csv': 137794, 'dev.csv': 17454, 'test.csv': 17375}
+cross-split dedup: dropped 1 rows from dev (sequence already present in an earlier split).
+cross-split dedup: removed 1 cross-split duplicate-sequence rows total.
+Saved 172622 total examples to /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage1
+{'train.csv': 137794, 'dev.csv': 17453, 'test.csv': 17375}
+
+Sequence label summary:
+count    172622.000000
+mean          0.979871
+std           0.667562
+min           0.000000
+25%           0.417451
+50%           0.879946
+75%           1.469637
+max           5.612205
+Name: label, dtype: float64
+
+Done. Final rows: 176405
+
+Finetune settings (map to finetune_entexbert2.py):
+  --task regression
+  --head_num_layers 1  (1 = linear, >1 = MLP)
+  trainer data path: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage1
+  primary label column: ep300_binding
+[ep300 S1] OK train cols: sequence + label present (2 cols)
+[in]  22310439 rows (assay=EP300)
+[agg] 172162 donor-loci -> 45792 kept (n>=20; dropped 126370)
+[pos] imbalance_significant loci: 2514 (5.5%)
+[k/n] median n=34, median k/n=0.500
+[wrote] /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_betabinom_counts.csv
+  note: classification forces num_labels=1 (config had 2).
+Experiment: ep300_stage2_asb
+  source:     betabinom_counts (has_variants=True)
+  primary:    as_class [classification]
+  input_mode: hap_pair
+  window:     L128/R128 offset=fixed jitter=0
+  split:      train_dev_test group=locus exclude=0 loci
+  partition:  hybrid bin_size=100000 fold_id=0 test_chroms=[] (overrides group-shuffle)
+  output_dir: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage2
+Loading reference FASTA...
+partition_spec enabled (bin_size=100000, fold_id=0): row-level split counts {'train': 36715, 'test': 4581, 'dev': 4358, '__exclude__': 138}
+  boundary exclusion: dropped 138 loci whose window straddled a 100000bp bin edge (boundary_bp=128)
+
+Duplicate AS/window summary
+Rows: 45654
+Unique groups: 39155
+Duplicate groups: 5477
+Rows in duplicate groups: 11976
+Conflicting-label groups: 460
+Rows in conflicting-label groups: 1052
+
+Example conflicting groups:
+                  n_rows  n_unique_labels  mean_label  min_label  max_label
+_group_key                                                                 
+0051b7c16fea1af1       2                2    0.500000        0.0        1.0
+006310967bff17ce       2                2    0.500000        0.0        1.0
+00878d0257637663       4                2    0.250000        0.0        1.0
+011c83e252279348       2                2    0.500000        0.0        1.0
+0263d9d8238c367f       3                2    0.333333        0.0        1.0
+02d290664d44df42       2                2    0.500000        0.0        1.0
+03ae1c487ffa9526       2                2    0.500000        0.0        1.0
+03c7fdf38e85a2de       2                2    0.500000        0.0        1.0
+04281d52a56e3cb3       2                2    0.500000        0.0        1.0
+043f40181a39de3a       3                2    0.333333        0.0        1.0
+Precomputed split via column '_assigned_split': {'train.csv': 36713, 'dev.csv': 4358, 'test.csv': 4580}
+cross-split dedup: dropped 3 rows from test (sequence already present in an earlier split).
+cross-split dedup: removed 3 cross-split duplicate-sequence rows total.
+train-only balance (global_binary): train 36713 -> 3966 rows (pos 1983 -> 1983); dev/test left at natural prevalence.
+Saved 12901 total examples to /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage2
+{'train.csv': 3966, 'dev.csv': 4358, 'test.csv': 4577}
+
+Sequence label summary:
+count    12901.000000
+mean         0.194404
+std          0.395756
+min          0.000000
+25%          0.000000
+50%          0.000000
+75%          0.000000
+max          1.000000
+Name: label, dtype: float64
+
+Sequence label counts:
+label
+0.0    10393
+1.0     2508
+Name: count, dtype: int64
+
+Done. Final rows: 45654
+
+Finetune settings (map to finetune_entexbert2.py):
+  --task classification
+  --head_num_layers 2  (1 = linear, >1 = MLP)
+  --head_hidden_size 128
+  --proj_dim 128   (shared projection dim d for the contrast distance)
+  --balanced_sampler True   (class-balanced batches: AS is rare, ~5-6% positive)
+  trainer data path: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage2
+  primary label column: as_class
+[ep300 S2] OK train has hap_pair sequence1/sequence2 + label (3 cols)
+[ep300] BUILD DONE
+
+============================================================
+ PREP COMPLETE. Inputs under /home/asm242/palmer_scratch/entexbert2-asb/datasets :
+   {ctcf,ep300}_stage1/  {ctcf,ep300}_stage2/  {ctcf,ep300}_betabinom_counts.csv
+ Now submit training (they depend on THIS job):
+   pjid=$(sbatch --parsable prep_build_inputs.sbatch)
+   sbatch --dependency=afterok:$pjid run_ctcf_replicates.sbatch
+   sbatch --dependency=afterok:$pjid run_ep300_replicates.sbatch
+============================================================

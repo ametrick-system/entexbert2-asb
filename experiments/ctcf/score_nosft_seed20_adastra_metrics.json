@@ -1,0 +1,27 @@
+{
+  "eval": "adastra",
+  "results": [
+    {
+      "regime": "full",
+      "auroc": 0.5381785719368345,
+      "auroc_lo": 0.5297811028492222,
+      "auroc_hi": 0.5468138494996378,
+      "auprc": 0.5437000098389464,
+      "n_pos": 9071
+    },
+    {
+      "regime": "leak_free",
+      "auroc": 0.5309998706380437,
+      "auroc_lo": 0.51559217818763,
+      "auroc_hi": 0.5461075015336003,
+      "auprc": 0.5301690368673059,
+      "n_pos": 2758
+    }
+  ],
+  "checkpoint_dir": "/home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_nosft/runs/clf_s20_seed20",
+  "run_config_task": "classification",
+  "n_scored": 251791,
+  "left_bp": 128,
+  "right_bp": 128,
+  "leaky_excluded": true
+}

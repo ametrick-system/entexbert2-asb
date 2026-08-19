@@ -38,8 +38,8 @@ DATA=$ASB/datasets
 EXP=$ASB/experiments/ctcf
 mkdir -p "$EXP"
 ASSAY=CTCF
-ADASTRA=$DATA/ctcf_adastra_evalset.csv
-REFCSV=$DATA/ctcf_benchmark_reference_auroc.csv
+ADASTRA=$DATA/ADASTRA/ctcf_adastra_evalset.csv
+REFCSV=$DATA/ADASTRA/ctcf_benchmark_reference_auroc.csv
 S1_DATA=$DATA/ctcf_stage1
 S2_DATA=$DATA/ctcf_stage2
 SEEDS="20 21 22"
