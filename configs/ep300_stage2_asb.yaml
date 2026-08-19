@@ -1,0 +1,54 @@
+# ep300_stage2_asb.yaml
+# Stage-2 ASB classification (base distance-logistic head). hetSNV hap_pair contrast:
+#   window1 = hap1 allele, window2 = hap2 allele; binary AS label (imbalance_significance 0/1).
+# Row source = betabinom_counts table (per-locus aggregated read counts) built by
+# build_betabinom_counts.py from hetSNVs.tsv in the prep step. Pure 100kb genomic-bin split so
+# co-located loci stay in one split; TRAIN balanced on the binary label.
+experiment: ep300_stage2_asb
+
+ref_fasta: /home/asm242/reference_genome/hg38.fa
+row_source:
+  type: betabinom_counts
+  path: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_betabinom_counts.csv
+  assay: EP300
+
+primary_label:
+  type: as_class
+  column: imbalance_significance   # binary AS label (0/1), read as-is from the counts table
+
+sequence:
+  input_mode: hap_pair             # twin: (hap1, hap2)
+
+window:
+  left_bp: 128
+  right_bp: 128                     # 257bp context, matches the Stage-1 trunk
+  offset_mode: fixed
+  jitter_max_bp: 0
+
+head:
+  task: classification             # base distance-logistic head: s=||z1-z2||, p=sigma(a*s+b)
+  num_labels: 2
+  head_num_layers: 2
+  head_hidden_size: 128
+
+split:
+  group: locus
+  mode: train_dev_test
+  ratio: [0.8, 0.1, 0.1]
+
+partition:
+  enabled: true
+  bin_size: 100000
+  salt: entexbert2_asb_ep300_v1
+  fold_assignment: {}             # {} -> pure-bin path (all chromosomes contribute to train)
+  bin_test_frac: 0.10
+  bin_dev_frac: 0.10
+  exclude_boundary: true
+
+balance:
+  strategy: global_binary
+  apply_to: train
+  label_col: imbalance_significance
+
+datasets:
+  - {donor: ENC-002, assay: EP300}
