@@ -1,0 +1,60 @@
+
+############ MoDISco : ctcf [head_as_adastra] ############
+=== TF-MoDISco + TOMTOM: ctcf [head_as_adastra] (/home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_denovo_AS_adastra.npz) ===
+[modisco] 1000 windows x L=257; running TF-MoDISco (window=15, min_metacluster=100)
+Extracted 590 negative seqlets
+[modisco] saved /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/modisco_ctcf_head_as_adastra/modisco_results.h5
+[modisco] 2 patterns discovered
+[tomtom] matching 2 motifs vs 879 JASPAR vertebrate PWMs
+  neg_patterns/pattern_0 n_seqlets=530  top: CTCF (p=0.00e+00, q=0.00e+00)
+  neg_patterns/pattern_1 n_seqlets=26  top: CTCF (p=2.87e-08, q=2.52e-05)
+[done] -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/modisco_ctcf_head_as_adastra/discovered_motifs.json
+
+############ MoDISco : ctcf [head_as_entex] ############
+=== TF-MoDISco + TOMTOM: ctcf [head_as_entex] (/home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_denovo_AS_entex.npz) ===
+[modisco] 1000 windows x L=257; running TF-MoDISco (window=15, min_metacluster=100)
+Extracted 723 negative seqlets
+[modisco] saved /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/modisco_ctcf_head_as_entex/modisco_results.h5
+[modisco] 2 patterns discovered
+[tomtom] matching 2 motifs vs 879 JASPAR vertebrate PWMs
+  neg_patterns/pattern_0 n_seqlets=649  top: CTCF (p=0.00e+00, q=0.00e+00)
+  neg_patterns/pattern_1 n_seqlets=25  top: CTCF (p=2.53e-08, q=2.23e-05)
+[done] -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/modisco_ctcf_head_as_entex/discovered_motifs.json
+
+############ MoDISco : ep300 [head_as_adastra] ############
+=== TF-MoDISco + TOMTOM: ep300 [head_as_adastra] (/home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_denovo_AS_adastra.npz) ===
+[modisco] 1000 windows x L=257; running TF-MoDISco (window=15, min_metacluster=100)
+Extracted 453 negative seqlets
+[modisco] saved /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/modisco_ep300_head_as_adastra/modisco_results.h5
+[modisco] 5 patterns discovered
+[tomtom] matching 5 motifs vs 879 JASPAR vertebrate PWMs
+  neg_patterns/pattern_0 n_seqlets=29  top: CTCF (p=6.51e-09, q=5.72e-06)
+  neg_patterns/pattern_1 n_seqlets=21  top: PPARA::RXRA (p=5.05e-06, q=4.38e-03)
+  neg_patterns/pattern_2 n_seqlets=21  top: Pgr (p=2.03e-11, q=1.78e-08)
+  neg_patterns/pattern_3 n_seqlets=21  top: FOSL1 (p=1.75e-08, q=1.03e-05)
+  neg_patterns/pattern_4 n_seqlets=20  top: CTCF (p=3.86e-07, q=3.39e-04)
+[done] -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/modisco_ep300_head_as_adastra/discovered_motifs.json
+
+############ MoDISco : ep300 [head_as_entex] ############
+=== TF-MoDISco + TOMTOM: ep300 [head_as_entex] (/home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_denovo_AS_entex.npz) ===
+[modisco] 1000 windows x L=257; running TF-MoDISco (window=15, min_metacluster=100)
+Extracted 481 negative seqlets
+[modisco] saved /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/modisco_ep300_head_as_entex/modisco_results.h5
+[modisco] 9 patterns discovered
+[tomtom] matching 9 motifs vs 879 JASPAR vertebrate PWMs
+  neg_patterns/pattern_0 n_seqlets=40  top: CEBPA (p=4.81e-08, q=4.23e-05)
+  neg_patterns/pattern_1 n_seqlets=33  top: FOSL2 (p=1.48e-07, q=1.30e-04)
+  neg_patterns/pattern_2 n_seqlets=31  top: CTCF (p=1.99e-08, q=1.75e-05)
+  neg_patterns/pattern_3 n_seqlets=25  top: CTCF (p=3.74e-06, q=1.90e-03)
+  neg_patterns/pattern_4 n_seqlets=24  top: CTCF (p=7.52e-08, q=6.61e-05)
+  neg_patterns/pattern_5 n_seqlets=23  top: CTCF (p=1.77e-07, q=1.20e-04)
+  neg_patterns/pattern_6 n_seqlets=22  top: CTCF (p=8.89e-06, q=6.96e-03)
+  neg_patterns/pattern_7 n_seqlets=21  top: NR3C2 (p=4.06e-10, q=3.57e-07)
+  neg_patterns/pattern_8 n_seqlets=20  top: Ar (p=6.03e-09, q=5.30e-06)
+[done] -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/modisco_ep300_head_as_entex/discovered_motifs.json
+
+[done] MoDISco results:
+  /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/modisco_ctcf_head_as_adastra/discovered_motifs.json
+  /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/modisco_ctcf_head_as_entex/discovered_motifs.json
+  /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/modisco_ep300_head_as_adastra/discovered_motifs.json
+  /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/modisco_ep300_head_as_entex/discovered_motifs.json

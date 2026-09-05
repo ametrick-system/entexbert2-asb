@@ -1,0 +1,65 @@
+=== preflight ===
+torch 2.7.1+cu118 cuda True
+
+########## CTCF ##########
+[load] ADASTRA eval: 251791 rows (pos=9071, neg=242720)
+[leakage] train.meta.csv: +16182 bins, 16182 seen total
+[leakage] dev.meta.csv: +2030 bins, 18212 seen total
+[snpfile] leak-free rows: 45581 (pos=1591, neg=43990)
+[snpfile] scoring set: 6364 variants (1591 pos + 4773 neg)
+[snpfile] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/bench_enformer/ctcf.snps.txt and /home/asm242/palmer_scratch/entexbert2-asb/experiments/bench_enformer/ctcf.labels.csv
+--- smoke (4 variants) ---
+[enformer] 4 variants; window L=196608
+[enformer] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/bench_enformer/ctcf.smoke.tsv  (4 variants x 5313 tracks)
+smoke OK (5314 cols)
+[enformer] 6364 variants; window L=196608
+[enformer] 200/6364
+[enformer] 400/6364
+[enformer] 600/6364
+[enformer] 800/6364
+[enformer] 1000/6364
+[enformer] 1200/6364
+[enformer] 1400/6364
+[enformer] 1600/6364
+[enformer] 1800/6364
+[enformer] 2000/6364
+[enformer] 2200/6364
+[enformer] 2400/6364
+[enformer] 2600/6364
+[enformer] 2800/6364
+[enformer] 3000/6364
+[enformer] 3200/6364
+[enformer] 3400/6364
+[enformer] 3600/6364
+[enformer] 3800/6364
+[enformer] 4000/6364
+[enformer] 4200/6364
+[enformer] 4400/6364
+[enformer] 4600/6364
+[enformer] 4800/6364
+[enformer] 5000/6364
+[enformer] 5200/6364
+[enformer] 5400/6364
+[enformer] 5600/6364
+[enformer] 5800/6364
+[enformer] 6000/6364
+[enformer] 6200/6364
+[enformer] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/bench_enformer/ctcf.enformer_delta.tsv  (6364 variants x 5313 tracks)
+[score] merged 6364/6364 labelled variants with Enformer deltas (pos=1591, neg=4773)
+[tracks] CTCF: 206 ChIP-TF Enformer tracks -> indices [684, 687, 697, 704, 712, 735, 742, 751]...
+[leakage] train.meta.csv: +16182 bins, 16182 seen total
+[leakage] dev.meta.csv: +2030 bins, 18212 seen total
+
+=== Enformer fair-comparison decomposition ===
+  tf regime  covmatch          track_choice    auroc       lo       hi  n_pos
+CTCF   full     False     prespecified_mean 0.767272 0.749651 0.783378   1591
+CTCF   full     False best_on_test(idx1133) 0.769207 0.753247 0.785530   1591
+CTCF   full      True     prespecified_mean 0.691463 0.674087 0.709429   1591
+CTCF   full      True best_on_test(idx4324) 0.705191 0.687433 0.722684   1591
+
+Key rows: 'best_on_test' + covmatch=False  ~ the benchmark's method (inflated);
+          'prespecified_mean' + covmatch=True (leak_free)  = the fair number vs entexBERT-2.
+[CTCF] decomposition -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/bench_enformer/ctcf.enformer_decomp.csv
+
+########## EP300 ##########
+FATAL: missing evalset /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_adastra_evalset.csv

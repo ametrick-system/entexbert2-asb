@@ -1,0 +1,1 @@
+{"eval_loss": 0.16863082349300385, "eval_mse": 0.16863082215558114, "eval_pearson": 0.787047978629362, "eval_spearman": 0.8012420121412878, "eval_auroc": NaN, "eval_runtime": 27.8865, "eval_samples_per_second": 618.364, "eval_steps_per_second": 19.328, "epoch": 3.0}

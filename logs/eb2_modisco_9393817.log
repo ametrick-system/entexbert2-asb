@@ -1,0 +1,4 @@
+FATAL: set MODISCO_ENV to a current-numba conda env with modisco-lite + memelite + h5py
+       (NOT eb2 -- its old numba cannot compile memelite). e.g.:
+         conda create -n modisco python=3.11 && conda run -n modisco pip install modisco-lite h5py
+         MODISCO_ENV=modisco sbatch run_modisco.sbatch

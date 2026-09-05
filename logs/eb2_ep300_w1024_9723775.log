@@ -1,0 +1,3 @@
+=== preflight (ep300 w1024) ===
+torch 1.13.1+cu117 | cuda True
+FATAL: missing ADASTRA evalset /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_adastra_evalset.csv.gz

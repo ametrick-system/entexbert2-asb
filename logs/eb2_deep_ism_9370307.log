@@ -1,0 +1,67 @@
+torch 1.13.1+cu117 | cuda True
+
+################ deep ISM : ctcf ################
+--- trunk ISM: ctcf peak (top 1000 by binding_label_raw) ---
+[ISM] checkpoint task = regression  ->  binding-trunk (single-seq mu) ISM
+[ISM] 1000 windows x L=257  -> 772000 forward inputs (single-seq; 771000 mutants + 1000 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_peak.npz | task=regression | importance range [-1.369,2.248] mean per-window peak 0.339
+--- trunk ISM: ctcf background (rank_col=binding_label_raw) ---
+[ISM] checkpoint task = regression  ->  binding-trunk (single-seq mu) ISM
+[ISM] 1000 windows x L=257  -> 772000 forward inputs (single-seq; 771000 mutants + 1000 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_background.npz | task=regression | importance range [-1.369,2.248] mean per-window peak 0.339
+--- head AS-ISM: ctcf [adastra] top 1000 by depth ---
+[adastra] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/asb_windows/ctcf_asb_ism_windows_adastra.csv: 251791 loci {'nonAS': 242720, 'AS': 9071}
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 1000 windows x L=257  -> 772000 forward inputs (twin pairs [mut_w1, ref_w2]; 771000 mutants + 1000 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_denovo_AS_adastra.npz | task=classification | importance range [0.003,6.732] mean per-window peak 2.470
+--- head AS-ISM: ctcf [entex] top 1000 by depth ---
+[entex] total_reads>=1.0: 2391015/2391015 rows kept
+[entex] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/asb_windows/ctcf_asb_ism_windows_entex.csv: 596650 loci {'nonAS': 568596, 'AS': 28054}
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 1000 windows x L=257  -> 772000 forward inputs (twin pairs [mut_w1, ref_w2]; 771000 mutants + 1000 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_denovo_AS_entex.npz | task=classification | importance range [0.006,6.144] mean per-window peak 2.669
+
+################ deep ISM : ep300 ################
+--- trunk ISM: ep300 peak (top 1000 by binding_label_raw) ---
+[ISM] checkpoint task = regression  ->  binding-trunk (single-seq mu) ISM
+[ISM] 1000 windows x L=257  -> 772000 forward inputs (single-seq; 771000 mutants + 1000 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk_peak.npz | task=regression | importance range [-0.580,0.970] mean per-window peak 0.147
+--- trunk ISM: ep300 background (rank_col=binding_label_raw) ---
+[ISM] checkpoint task = regression  ->  binding-trunk (single-seq mu) ISM
+[ISM] 1000 windows x L=257  -> 772000 forward inputs (single-seq; 771000 mutants + 1000 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage1_trunk/runs/reg/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk_background.npz | task=regression | importance range [-0.580,0.970] mean per-window peak 0.147
+--- head AS-ISM: ep300 [adastra] top 1000 by depth ---
+[adastra] wrote /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/asb_windows/ep300_asb_ism_windows_adastra.csv: 32619 loci {'nonAS': 31203, 'AS': 1416}
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 1000 windows x L=257  -> 772000 forward inputs (twin pairs [mut_w1, ref_w2]; 771000 mutants + 1000 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_denovo_AS_adastra.npz | task=classification | importance range [0.003,2.030] mean per-window peak 0.296
+--- head AS-ISM: ep300 [entex] top 1000 by depth ---
+[ISM] checkpoint task = classification  ->  twin/head (ASB logit ell) ISM
+[ISM] 1000 windows x L=257  -> 772000 forward inputs (twin pairs [mut_w1, ref_w2]; 771000 mutants + 1000 baselines)
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[ISM] saved -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_denovo_AS_entex.npz | task=classification | importance range [0.003,2.187] mean per-window peak 0.379
+
+[done] deep ISM npz:
+-rw-r--r-- 1 asm242 gerstein 9352305 Aug 19 21:25 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_denovo_AS_adastra.npz
+-rw-r--r-- 1 asm242 gerstein 9345321 Aug 19 21:52 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_denovo_AS_entex.npz
+-rw-r--r-- 1 asm242 gerstein 8963599 Aug 19 21:00 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_background.npz
+-rw-r--r-- 1 asm242 gerstein 8963599 Aug 19 20:48 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_peak.npz
+-rw-r--r-- 1 asm242 gerstein 9377521 Aug 19 22:41 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_denovo_AS_adastra.npz
+-rw-r--r-- 1 asm242 gerstein 9400199 Aug 19 23:06 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_head_denovo_AS_entex.npz
+-rw-r--r-- 1 asm242 gerstein 9144147 Aug 19 22:17 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk_background.npz
+-rw-r--r-- 1 asm242 gerstein 9144147 Aug 19 22:05 /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/ism_trunk_peak.npz

@@ -1,0 +1,5 @@
+node: r109u24n01.mccleary.ycrc.yale.edu
+403  https://storage.googleapis.com/tfhub-modules/deepmind/enformer/1.tar.gz
+200  https://huggingface.co
+200  https://pypi.org/simple/
+DONE — 200/3xx = reachable; 000/timeout = no internet on this node

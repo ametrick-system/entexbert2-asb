@@ -1,0 +1,31 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+/apps/custom/lmod/8.7.48/init/bash: line 250: conda: command not found
+Traceback (most recent call last):
+  File "/home/asm242/entexBERT-2/src/entexbert2/analysis/modisco_discover.py", line 144, in <module>
+    main()
+  File "/home/asm242/entexBERT-2/src/entexbert2/analysis/modisco_discover.py", line 92, in main
+    pos, neg = ml.tfmodisco.TFMoDISco(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/asm242/.conda/envs/modisco/lib/python3.11/site-packages/modiscolite/tfmodisco.py", line 288, in TFMoDISco
+    seqlet_coords, threshold = extract_seqlets.extract_seqlets(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/asm242/.conda/envs/modisco/lib/python3.11/site-packages/modiscolite/extract_seqlets.py", line 161, in extract_seqlets
+    pos_threshold = _isotonic_thresholds(pos_values, pos_null_values, 
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/asm242/.conda/envs/modisco/lib/python3.11/site-packages/modiscolite/extract_seqlets.py", line 117, in _isotonic_thresholds
+    model.fit(X, y, sample_weight=sample_weight)
+  File "/home/asm242/.conda/envs/modisco/lib/python3.11/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/asm242/.conda/envs/modisco/lib/python3.11/site-packages/sklearn/isotonic.py", line 399, in fit
+    X, y = self._build_y(X, y, sample_weight)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/asm242/.conda/envs/modisco/lib/python3.11/site-packages/sklearn/isotonic.py", line 325, in _build_y
+    sample_weight = _check_sample_weight(sample_weight, X, dtype=X.dtype)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/asm242/.conda/envs/modisco/lib/python3.11/site-packages/sklearn/utils/validation.py", line 2199, in _check_sample_weight
+    raise ValueError(
+ValueError: Sample weights must contain at least one non-zero number.

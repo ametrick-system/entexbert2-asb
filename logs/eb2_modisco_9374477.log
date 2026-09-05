@@ -1,0 +1,21 @@
+
+############ MoDISco : ctcf [trunk] ############
+=== TF-MoDISco + TOMTOM: ctcf [trunk] (/home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_peak.npz) ===
+[modisco] 1000 windows x L=257; running TF-MoDISco (window=21, min_metacluster=100)
+Using 503 positive seqlets
+Extracted 221 negative seqlets
+[modisco] saved /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/modisco_ctcf_trunk/modisco_results.h5
+[modisco] 7 patterns discovered
+[tomtom] matching 7 motifs vs 879 JASPAR vertebrate PWMs
+  pos_patterns/pattern_0 n_seqlets=273  top: CTCF (p=0.00e+00, q=0.00e+00)
+  pos_patterns/pattern_1 n_seqlets=28  top: CTCF (p=7.65e-08, q=6.73e-05)
+  pos_patterns/pattern_2 n_seqlets=25  top: CTCF (p=9.78e-10, q=8.59e-07)
+  pos_patterns/pattern_3 n_seqlets=23  top: CTCF (p=8.27e-12, q=7.27e-09)
+  pos_patterns/pattern_4 n_seqlets=20  top: CTCF (p=4.41e-12, q=3.87e-09)
+  neg_patterns/pattern_0 n_seqlets=26  top: ZNF354A (p=3.31e-04, q=2.91e-01)
+  neg_patterns/pattern_1 n_seqlets=23  top: CTCF (p=7.49e-06, q=2.63e-03)
+[done] -> /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/modisco_ctcf_trunk/discovered_motifs.json
+
+############ MoDISco : ctcf [head_as_adastra] ############
+=== TF-MoDISco + TOMTOM: ctcf [head_as_adastra] (/home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_denovo_AS_adastra.npz) ===
+[modisco] 1000 windows x L=257; running TF-MoDISco (window=15, min_metacluster=100)

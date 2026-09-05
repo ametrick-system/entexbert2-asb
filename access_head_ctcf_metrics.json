@@ -1,0 +1,29 @@
+{
+  "eval": "adastra",
+  "results": [
+    {
+      "regime": "full",
+      "cover_matched": false,
+      "auroc": 0.6553688444742825,
+      "auroc_lo": 0.6473037571069573,
+      "auroc_hi": 0.6632007010846387,
+      "auprc": 0.6859785610906388,
+      "n_pos": 9071
+    },
+    {
+      "regime": "leak_free",
+      "cover_matched": false,
+      "auroc": 0.6640191270743943,
+      "auroc_lo": 0.6472008082558267,
+      "auroc_hi": 0.6824030253425505,
+      "auprc": 0.6923341335221297,
+      "n_pos": 1591
+    }
+  ],
+  "checkpoint_dir": "experiments/ctcf_accesstrunk/stage2_sft/runs/clf_s20_seed20",
+  "run_config_task": "classification",
+  "n_scored": 251791,
+  "left_bp": 128,
+  "right_bp": 128,
+  "leaky_excluded": true
+}

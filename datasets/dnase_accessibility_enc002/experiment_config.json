@@ -1,0 +1,162 @@
+{
+  "experiment": "dnase_accessibility_regression_multitissue_enc002",
+  "resolved": {
+    "experiment": "dnase_accessibility_regression_multitissue_enc002",
+    "ref_fasta": "/home/asm242/reference_genome/hg38.fa",
+    "row_source": {
+      "type": "multi_tissue_peak",
+      "donor": "ENC-002",
+      "assay": "DNase-seq",
+      "genome_sizes": "/home/asm242/reference_genome/hg38.chrom.sizes",
+      "tissue_tracks": [
+        {
+          "tissue": "adrenal_gland",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_adrenal_gland.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_adrenal_gland.signal.bigWig"
+        },
+        {
+          "tissue": "body_of_pancreas",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_body_of_pancreas.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_body_of_pancreas.signal.bigWig"
+        },
+        {
+          "tissue": "breast_epithelium",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_breast_epithelium.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_breast_epithelium.signal.bigWig"
+        },
+        {
+          "tissue": "gastrocnemius_medialis",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_gastrocnemius_medialis.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_gastrocnemius_medialis.signal.bigWig"
+        },
+        {
+          "tissue": "peyer_s_patch",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_peyer_s_patch.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_peyer_s_patch.signal.bigWig"
+        },
+        {
+          "tissue": "sigmoid_colon",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_sigmoid_colon.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_sigmoid_colon.signal.bigWig"
+        },
+        {
+          "tissue": "stomach",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_stomach.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_stomach.signal.bigWig"
+        },
+        {
+          "tissue": "suprapubic_skin",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_suprapubic_skin.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_suprapubic_skin.signal.bigWig"
+        },
+        {
+          "tissue": "testis",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_testis.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_testis.signal.bigWig"
+        },
+        {
+          "tissue": "thyroid_gland",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_thyroid_gland.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_thyroid_gland.signal.bigWig"
+        },
+        {
+          "tissue": "tibial_artery",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_tibial_artery.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_tibial_artery.signal.bigWig"
+        },
+        {
+          "tissue": "tibial_nerve",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_tibial_nerve.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_tibial_nerve.signal.bigWig"
+        },
+        {
+          "tissue": "transverse_colon",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_transverse_colon.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_transverse_colon.signal.bigWig"
+        },
+        {
+          "tissue": "upper_lobe_of_left_lung",
+          "peak_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_upper_lobe_of_left_lung.narrowPeak",
+          "bigwig_path": "/home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_upper_lobe_of_left_lung.signal.bigWig"
+        }
+      ],
+      "merge_window_bp": 100,
+      "label_radius_bp": 32,
+      "summit_mode": "summit",
+      "background_ratio": 1.0,
+      "background_gap_bp": 1000,
+      "exclude_chroms": [
+        "chrY",
+        "chrM"
+      ]
+    },
+    "primary_label": {
+      "type": "column",
+      "name": "dnase_accessibility",
+      "column": "binding_label_raw",
+      "transform": "log1p"
+    },
+    "sequence": {
+      "input_mode": "ref_single"
+    },
+    "window": {
+      "left_bp": 128,
+      "right_bp": 128,
+      "offset_mode": "fixed",
+      "jitter_max_bp": 0
+    },
+    "head": {
+      "task": "regression",
+      "num_labels": 1,
+      "head_num_layers": 1,
+      "head_hidden_size": -1
+    },
+    "split": {
+      "group": "locus",
+      "mode": "train_dev_test",
+      "ratio": [
+        0.8,
+        0.1,
+        0.1
+      ]
+    },
+    "partition": {
+      "enabled": true,
+      "bin_size": 100000,
+      "salt": "entexbert2_dnase_accessibility_enc002_v1",
+      "fold_assignment": {},
+      "bin_test_frac": 0.1,
+      "bin_dev_frac": 0.1,
+      "exclude_boundary": true
+    },
+    "balance": {
+      "strategy": "none"
+    },
+    "datasets": [
+      {
+        "donor": "ENC-002",
+        "assay": "DNase-seq"
+      }
+    ]
+  },
+  "head_resolved": {
+    "task": "regression",
+    "num_labels": 1,
+    "head_num_layers": 1,
+    "head_hidden_size": -1
+  },
+  "partition_resolved": {
+    "enabled": true,
+    "bin_size": 100000,
+    "salt": "entexbert2_dnase_accessibility_enc002_v1",
+    "fold_assignment": {},
+    "fold_id": 0,
+    "train_frac_within_nontest": 0.8888888888888888,
+    "bin_test_frac": 0.1,
+    "bin_dev_frac": 0.1,
+    "exclude_boundary": true,
+    "boundary_bp": 128
+  },
+  "ref_fasta": "/home/asm242/reference_genome/hg38.fa",
+  "output_dir": "/home/asm242/palmer_scratch/entexbert2-asb/datasets/dnase_accessibility_enc002"
+}

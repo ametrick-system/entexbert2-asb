@@ -1,0 +1,84 @@
+
+############ Fig F : ctcf ############
+[reuse] ASB windows already built for ctcf
+=== dump contrast [sft]: EN-TEx (ctcf) ===
+[in] 596650 loci | pos=28054 neg=568596
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[dump] trunk_contrast (596650, 768) | head_contrast (596650, 128) | task=classification proj_dim=128
+[dump] head scalars: a_raw=-0.02187 -> a=0.6823 | b=-0.9052 | decision radius -b/a=1.327
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/contrast_sft_entex.npz
+=== dump contrast [sft]: ADASTRA (ctcf) ===
+[in] 251791 loci | pos=9071 neg=242720
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[dump] trunk_contrast (251791, 768) | head_contrast (251791, 128) | task=classification proj_dim=128
+[dump] head scalars: a_raw=-0.02187 -> a=0.6823 | b=-0.9052 | decision radius -b/a=1.327
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/contrast_sft_adastra.npz
+=== plot Fig F composite [sft] (ctcf) ===
+[EN-TEx] n=596650 pos=28054 | trunk-norm AUROC=0.4628 | head-norm AUROC=0.6625 | ell AUROC=0.6625
+[ADASTRA] n=251791 pos=9071 | trunk-norm AUROC=0.5027 | head-norm AUROC=0.6811 | ell AUROC=0.6811
+[write] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ctcf_sft_contrast_composite.png
+=== dump contrast [nosft]: EN-TEx (ctcf) ===
+[in] 596650 loci | pos=28054 neg=568596
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[dump] trunk_contrast (596650, 768) | head_contrast (596650, 128) | task=classification proj_dim=128
+[dump] head scalars: a_raw=0.1602 -> a=0.7765 | b=-0.7739 | decision radius -b/a=0.9967
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/contrast_nosft_entex.npz
+=== dump contrast [nosft]: ADASTRA (ctcf) ===
+[in] 251791 loci | pos=9071 neg=242720
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[dump] trunk_contrast (251791, 768) | head_contrast (251791, 128) | task=classification proj_dim=128
+[dump] head scalars: a_raw=0.1602 -> a=0.7765 | b=-0.7739 | decision radius -b/a=0.9967
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/contrast_nosft_adastra.npz
+=== plot Fig F composite [nosft] (ctcf) ===
+[EN-TEx] n=596650 pos=28054 | trunk-norm AUROC=0.5060 | head-norm AUROC=0.6148 | ell AUROC=0.6148
+[ADASTRA] n=251791 pos=9071 | trunk-norm AUROC=0.5067 | head-norm AUROC=0.5907 | ell AUROC=0.5907
+[write] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ctcf_nosft_contrast_composite.png
+
+############ Fig F : ep300 ############
+[reuse] ASB windows already built for ep300
+=== dump contrast [sft]: EN-TEx (ep300) ===
+[in] 151737 loci | pos=4721 neg=147016
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[dump] trunk_contrast (151737, 768) | head_contrast (151737, 128) | task=classification proj_dim=128
+[dump] head scalars: a_raw=0.4493 -> a=0.9428 | b=-0.1162 | decision radius -b/a=0.1233
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/contrast_sft_entex.npz
+=== dump contrast [sft]: ADASTRA (ep300) ===
+[in] 32619 loci | pos=1416 neg=31203
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_sft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[dump] trunk_contrast (32619, 768) | head_contrast (32619, 128) | task=classification proj_dim=128
+[dump] head scalars: a_raw=0.4493 -> a=0.9428 | b=-0.1162 | decision radius -b/a=0.1233
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/contrast_sft_adastra.npz
+=== plot Fig F composite [sft] (ep300) ===
+[EN-TEx] n=151737 pos=4721 | trunk-norm AUROC=0.4370 | head-norm AUROC=0.5113 | ell AUROC=0.5113
+[ADASTRA] n=32619 pos=1416 | trunk-norm AUROC=0.5675 | head-norm AUROC=0.5766 | ell AUROC=0.5766
+[write] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ep300_sft_contrast_composite.png
+=== dump contrast [nosft]: EN-TEx (ep300) ===
+[in] 151737 loci | pos=4721 neg=147016
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[dump] trunk_contrast (151737, 768) | head_contrast (151737, 128) | task=classification proj_dim=128
+[dump] head scalars: a_raw=0.3828 -> a=0.9027 | b=-0.3755 | decision radius -b/a=0.416
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/contrast_nosft_entex.npz
+=== dump contrast [nosft]: ADASTRA (ep300) ===
+[in] 32619 loci | pos=1416 neg=31203
+Loaded weights from /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage2_nosft/runs/clf_s20_seed20/pytorch_model.bin
+  missing keys: 0 | unexpected keys: 0
+[dump] trunk_contrast (32619, 768) | head_contrast (32619, 128) | task=classification proj_dim=128
+[dump] head scalars: a_raw=0.3828 -> a=0.9027 | b=-0.3755 | decision radius -b/a=0.416
+[write] /home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/wave2/contrast_nosft_adastra.npz
+=== plot Fig F composite [nosft] (ep300) ===
+[EN-TEx] n=151737 pos=4721 | trunk-norm AUROC=0.5000 | head-norm AUROC=0.5487 | ell AUROC=0.5487
+[ADASTRA] n=32619 pos=1416 | trunk-norm AUROC=0.4951 | head-norm AUROC=0.5171 | ell AUROC=0.5171
+[write] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ep300_nosft_contrast_composite.png
+
+[done] Fig F composites in /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2 :
+-rw-r--r-- 1 asm242 gerstein 323215 Aug 20 12:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ctcf_nosft_contrast_composite.png
+-rw-r--r-- 1 asm242 gerstein 332395 Aug 20 12:22 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ctcf_sft_contrast_composite.png
+-rw-r--r-- 1 asm242 gerstein 313647 Aug 20 13:07 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ep300_nosft_contrast_composite.png
+-rw-r--r-- 1 asm242 gerstein 316586 Aug 20 13:00 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ep300_sft_contrast_composite.png

@@ -1,0 +1,47 @@
+{
+  "eval": "adastra",
+  "results": [
+    {
+      "regime": "full",
+      "cover_matched": false,
+      "auroc": 0.4440594177918223,
+      "auroc_lo": 0.42324353030970213,
+      "auroc_hi": 0.46578310921325533,
+      "auprc": 0.4783355802787541,
+      "n_pos": 1416
+    },
+    {
+      "regime": "full",
+      "cover_matched": true,
+      "auroc": 0.420027171310926,
+      "auroc_lo": 0.39946862603152744,
+      "auroc_hi": 0.4408823244307186,
+      "auprc": 0.47064860600278735,
+      "n_pos": 1416
+    },
+    {
+      "regime": "leak_free",
+      "cover_matched": false,
+      "auroc": 0.4398558924851787,
+      "auroc_lo": 0.4061008515858685,
+      "auroc_hi": 0.4715065468919326,
+      "auprc": 0.45238111001499015,
+      "n_pos": 632
+    },
+    {
+      "regime": "leak_free",
+      "cover_matched": true,
+      "auroc": 0.42573806281044707,
+      "auroc_lo": 0.3939063943088062,
+      "auroc_hi": 0.4592929579869011,
+      "auprc": 0.43834861022100924,
+      "n_pos": 632
+    }
+  ],
+  "checkpoint_dir": "/home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300/stage1_trunk/runs/reg",
+  "run_config_task": "regression",
+  "n_scored": 32619,
+  "left_bp": 128,
+  "right_bp": 128,
+  "leaky_excluded": true
+}

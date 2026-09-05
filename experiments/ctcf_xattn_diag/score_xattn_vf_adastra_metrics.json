@@ -1,0 +1,47 @@
+{
+  "eval": "adastra",
+  "results": [
+    {
+      "regime": "full",
+      "cover_matched": false,
+      "auroc": 0.6835689871987107,
+      "auroc_lo": 0.6760322228313449,
+      "auroc_hi": 0.690655595624339,
+      "auprc": 0.676768945550693,
+      "n_pos": 9071
+    },
+    {
+      "regime": "full",
+      "cover_matched": true,
+      "auroc": 0.6492725396476292,
+      "auroc_lo": 0.6408785536943213,
+      "auroc_hi": 0.6565613498846592,
+      "auprc": 0.6504336702955698,
+      "n_pos": 9071
+    },
+    {
+      "regime": "leak_free",
+      "cover_matched": false,
+      "auroc": 0.6834934564751997,
+      "auroc_lo": 0.6640902615327163,
+      "auroc_hi": 0.7007601132868937,
+      "auprc": 0.6820277942572219,
+      "n_pos": 1591
+    },
+    {
+      "regime": "leak_free",
+      "cover_matched": true,
+      "auroc": 0.6502634436872081,
+      "auroc_lo": 0.6320976005002366,
+      "auroc_hi": 0.6674724131244604,
+      "auprc": 0.65275680858238,
+      "n_pos": 1591
+    }
+  ],
+  "checkpoint_dir": "/home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf_xattn_diag/stage2_xattn_vf/runs/clf_s20_seed20",
+  "run_config_task": "classification",
+  "n_scored": 251791,
+  "left_bp": 128,
+  "right_bp": 128,
+  "leaky_excluded": true
+}

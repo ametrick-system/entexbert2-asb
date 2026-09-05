@@ -1,0 +1,14 @@
+=== preflight (ep300 w1024) ===
+torch 1.13.1+cu117 | cuda True
+
+=== resolve held-out fold (match 257bp EP300 split) ===
+[resolve] reuse existing /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_heldout_select.log (same fold as 257bp run)
+[resolve] held-out chroms = chr3,chr4
+  resolved fold_assignment -> {chr3: 0, chr4: 0}  (/home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage2_asb_w1024.resolved.yaml)
+
+=== (0) build wide 1025bp inputs ===
+[0] reuse /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage1_w1024
+[0] reuse /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage2_w1024
+[0] split sizes: S1 test=17244 | S2 test=4287 rows
+
+=== (A) Stage-1 binding trunk @1025bp ===

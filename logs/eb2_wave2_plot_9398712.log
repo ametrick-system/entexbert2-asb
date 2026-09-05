@@ -1,0 +1,38 @@
+[patch] memelite fimo.py already compat (or not found) -- skipping
+  found: /home/asm242/palmer_scratch/entexbert2-asb/datasets/jaspar2024_core_vert_pfms.json
+  found: /home/asm242/entexBERT-2/src/entexbert2/analysis/plot_saliency_tracks.py
+  found: /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_trunk_peak.npz
+[track] peak: peak 0.0450 at +0 bp
+[track] background: peak 0.0450 at +0 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figC_ctcf_trunk_saliency.png
+[track] AS: peak 0.9657 at +1 bp
+[track] nonAS: peak 0.5382 at +10 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_sft_adastra_ref.png
+[skip figG] missing /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_sft_adastra_AS_alt.npz or /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_sft_adastra_nonAS_alt.npz
+[track] AS: peak 0.6285 at +7 bp
+[track] nonAS: peak 0.4832 at +12 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_sft_entex_ref.png
+[skip figG] missing /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_sft_entex_AS_alt.npz or /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_sft_entex_nonAS_alt.npz
+[track] AS: peak 0.6561 at +1 bp
+[track] nonAS: peak 0.5936 at +1 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_nosft_adastra_ref.png
+[skip figG] missing /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_nosft_adastra_AS_alt.npz or /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_nosft_adastra_nonAS_alt.npz
+[track] AS: peak 0.6548 at +1 bp
+[track] nonAS: peak 0.5899 at +1 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_nosft_entex_ref.png
+[skip figG] missing /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_nosft_entex_AS_alt.npz or /home/asm242/palmer_scratch/entexbert2-asb/experiments/ctcf/wave2/ism_head_nosft_entex_nonAS_alt.npz
+[track] SFT: peak 0.0024 at +123 bp
+[track] no-SFT: peak 0.0031 at +123 bp
+[track] raw: peak 0.0031 at +123 bp
+[out] /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figD_ctcf_attention.png
+[done] Wave-2 ctcf figures in /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2 :
+-rw-r--r-- 1 asm242 gerstein 119515 Aug 19 16:28 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figB_ctcf_logo.png
+-rw-r--r-- 1 asm242 gerstein 182901 Aug 20 15:54 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figC_ctcf_trunk_saliency.png
+-rw-r--r-- 1 asm242 gerstein 185704 Aug 20 15:54 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figD_ctcf_attention.png
+-rw-r--r-- 1 asm242 gerstein 323215 Aug 20 12:53 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ctcf_nosft_contrast_composite.png
+-rw-r--r-- 1 asm242 gerstein 332395 Aug 20 12:22 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figF_ctcf_sft_contrast_composite.png
+-rw-r--r-- 1 asm242 gerstein 206948 Aug 20 15:54 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_nosft_adastra_ref.png
+-rw-r--r-- 1 asm242 gerstein 214681 Aug 20 15:54 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_nosft_entex_ref.png
+-rw-r--r-- 1 asm242 gerstein 247568 Aug 19 16:32 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_sft_adastra_diag.png
+-rw-r--r-- 1 asm242 gerstein 207566 Aug 20 15:54 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_sft_adastra_ref.png
+-rw-r--r-- 1 asm242 gerstein 213304 Aug 20 15:54 /home/asm242/palmer_scratch/entexbert2-asb/figures/wave2/figG_ctcf_sft_entex_ref.png

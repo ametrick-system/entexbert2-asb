@@ -1,0 +1,82 @@
+# entexBERT-2 ACCESSIBILITY (DNase-seq) regression trunk, INDIVIDUAL 2 (ENCDO451RUA / ENC-002).
+# Tier-D intermediate Stage-1 task: predict open-chromatin signal (genome-wide DNase peaks),
+# NOT CTCF-restricted. Purpose: a broad-regulatory-grammar trunk to compare against the CTCF
+# BINDING trunk, both feeding the SAME CTCF Stage-2 ASB head. Ablation cell: does an accessibility
+# trunk transfer to TF-binding ASB better than a TF-specific binding trunk?
+#
+# LABEL CAVEAT: DNase publishes "read-depth normalized signal" (.signal.bigWig), NOT the
+# "fold change over control" the CTCF/EP300 binding trunks used. Same log1p transform, but the
+# signal KIND differs -- carry this caveat into the accessibility-vs-binding-trunk comparison.
+# Tissue set (14) also differs from the CTCF ChIP tissues (18) by DNase data availability;
+# the comparison is trunk-TYPE, not tissue-matched.
+experiment: dnase_accessibility_regression_multitissue_enc002
+ref_fasta: /home/asm242/reference_genome/hg38.fa
+
+row_source:
+  type: multi_tissue_peak
+  donor: ENC-002
+  assay: DNase-seq
+  genome_sizes: /home/asm242/reference_genome/hg38.chrom.sizes
+  # ONE entry per tissue; DNase peak (windows) + read-depth-normalized signal bigWig (label), hg38.
+  tissue_tracks:
+    - {tissue: adrenal_gland, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_adrenal_gland.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_adrenal_gland.signal.bigWig}
+    - {tissue: body_of_pancreas, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_body_of_pancreas.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_body_of_pancreas.signal.bigWig}
+    - {tissue: breast_epithelium, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_breast_epithelium.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_breast_epithelium.signal.bigWig}
+    - {tissue: gastrocnemius_medialis, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_gastrocnemius_medialis.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_gastrocnemius_medialis.signal.bigWig}
+    - {tissue: peyer_s_patch, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_peyer_s_patch.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_peyer_s_patch.signal.bigWig}
+    - {tissue: sigmoid_colon, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_sigmoid_colon.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_sigmoid_colon.signal.bigWig}
+    - {tissue: stomach, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_stomach.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_stomach.signal.bigWig}
+    - {tissue: suprapubic_skin, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_suprapubic_skin.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_suprapubic_skin.signal.bigWig}
+    - {tissue: testis, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_testis.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_testis.signal.bigWig}
+    - {tissue: thyroid_gland, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_thyroid_gland.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_thyroid_gland.signal.bigWig}
+    - {tissue: tibial_artery, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_tibial_artery.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_tibial_artery.signal.bigWig}
+    - {tissue: tibial_nerve, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_tibial_nerve.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_tibial_nerve.signal.bigWig}
+    - {tissue: transverse_colon, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_transverse_colon.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_transverse_colon.signal.bigWig}
+    - {tissue: upper_lobe_of_left_lung, peak_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_upper_lobe_of_left_lung.narrowPeak, bigwig_path: /home/asm242/palmer_scratch/entex_data/DNase/ENC-002/dnase_2_upper_lobe_of_left_lung.signal.bigWig}
+  merge_window_bp: 100          # fuse summits within 100bp into one consensus open-chromatin locus
+  label_radius_bp: 32           # label footprint (matches the binding trunk)
+  summit_mode: summit           # DNase narrowPeak carries a summit (col 10) -- verified
+  background_ratio: 1.0         # balanced peak:background (same as binding trunk)
+  background_gap_bp: 1000
+  exclude_chroms: [chrY, chrM]
+
+primary_label:
+  type: column
+  name: dnase_accessibility
+  column: binding_label_raw     # emitted by multi_tissue_peak (mean signal across tissues)
+  transform: log1p              # log1p(mean read-depth-normalized DNase signal)
+
+sequence:
+  input_mode: ref_single
+
+window:
+  left_bp: 128
+  right_bp: 128                 # 257bp input context (SAME as CTCF binding trunk, for comparability)
+  offset_mode: fixed
+  jitter_max_bp: 0
+
+head:
+  task: regression
+  num_labels: 1
+  head_num_layers: 1
+  head_hidden_size: -1
+
+split:
+  group: locus
+  mode: train_dev_test
+  ratio: [0.8, 0.1, 0.1]
+
+partition:
+  enabled: true
+  bin_size: 100000
+  salt: entexbert2_dnase_accessibility_enc002_v1   # accessibility-specific split (different loci than CTCF)
+  fold_assignment: {}           # {} => bin-hash 3-way (same scheme as the binding trunk)
+  bin_test_frac: 0.10
+  bin_dev_frac: 0.10
+  exclude_boundary: true
+
+balance:
+  strategy: none                # continuous target
+
+datasets:
+  - {donor: ENC-002, assay: DNase-seq}

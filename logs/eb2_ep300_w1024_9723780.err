@@ -1,0 +1,66 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) StdEnv
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/home/asm242/entexBERT-2/src/entexbert2/build_inputs.py:1461: RuntimeWarning: Mean of empty slice
+  binding_label_raw=np.nanmean(mat, axis=1),
+/home/asm242/.conda/envs/eb2/lib/python3.8/site-packages/numpy/lib/nanfunctions.py:1872: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+WARNING:root:Perform hap_pair twin regression...
+WARNING:root:Perform hap_pair twin regression...
+Traceback (most recent call last):
+  File "/home/asm242/.conda/envs/eb2/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/asm242/.conda/envs/eb2/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/home/asm242/entexBERT-2/src/entexbert2/finetune_entexbert2.py", line 646, in <module>
+    train()
+  File "/home/asm242/entexBERT-2/src/entexbert2/finetune_entexbert2.py", line 552, in train
+    test_dataset = SupervisedDataset(tokenizer=tokenizer, 
+  File "/home/asm242/entexBERT-2/src/entexbert2/finetune_entexbert2.py", line 173, in __init__
+    raise ValueError(f"{data_path} is empty.")
+ValueError: /home/asm242/palmer_scratch/entexbert2-asb/datasets/ep300_stage2_w1024/test.csv is empty.

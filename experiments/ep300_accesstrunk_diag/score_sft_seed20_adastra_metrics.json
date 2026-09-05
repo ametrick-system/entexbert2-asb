@@ -1,0 +1,27 @@
+{
+  "eval": "adastra",
+  "results": [
+    {
+      "regime": "full",
+      "auroc": 0.4784342681700661,
+      "auroc_lo": 0.4571236854489661,
+      "auroc_hi": 0.5013193216424444,
+      "auprc": 0.5035451135191413,
+      "n_pos": 1416
+    },
+    {
+      "regime": "leak_free",
+      "auroc": 0.4742066075148214,
+      "auroc_lo": 0.4424106385159578,
+      "auroc_hi": 0.5056082217002001,
+      "auprc": 0.4892179414175514,
+      "n_pos": 632
+    }
+  ],
+  "checkpoint_dir": "/home/asm242/palmer_scratch/entexbert2-asb/experiments/ep300_accesstrunk_diag/stage2_sft/runs/clf_s20_seed20",
+  "run_config_task": "classification",
+  "n_scored": 32619,
+  "left_bp": 128,
+  "right_bp": 128,
+  "leaky_excluded": true
+}
